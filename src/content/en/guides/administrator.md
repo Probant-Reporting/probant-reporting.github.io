@@ -34,6 +34,8 @@ Export readable tables for Excel, or CSV files, from **Import / Export**. For th
 
 Go to **Administration › Settings › Health**. Each line shows **Good**, **To check** or **Failure**, and what to do. At the bottom of the page, a space manager turns on the **Email alerts**: the tool then sends an email when a backup fails, the disk is almost full or a background task stops. On a new installation, they are on as soon as the emails are set. On an installation that existed before them, they stay off until a space manager turns them on. When the server is off, the tool cannot warn anyone.
 
+To check what a person sees, open their account in **Administration › Accounts** and click **View as this person**. You see their menus, organisations and KPIs, with their rights, and you cannot change anything. **Back to my account** ends the view, and the log records it.
+
 ## Connect AI assistants
 
 The MCP server is off by default. Turn it on in **Administration › Settings › Assistants**. Each person then connects their own assistant, for example Claude, with a personal token from **My account**. An assistant has the rights of that person, never more. Readers and auditors only read. The history records every call.

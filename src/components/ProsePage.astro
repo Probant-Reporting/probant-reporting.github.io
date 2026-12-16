@@ -29,6 +29,20 @@ const toc = (p.headings || []).filter((h: any) => h.depth === 2);
     })}
     <article class="docs-article prose"><Content /></article>
   </div>
+) : p.fm.menu ? (
+  /* page longue (Obtenir, « menu: true ») : même mise en page que la documentation IT, toute la largeur, le menu de
+     ses parties à gauche, qui suit la lecture (demande de Florent du 16/12/2026) */
+  <div class="docs docs-suivi wrap">
+    <header class="docs-titre">
+      <h1>{titre(p.fm.title)}</h1>
+      {p.fm.lead !== false && p.fm.description && <p class="lead">{nom(p.fm.description)}</p>}
+    </header>
+    {["etroit", "large"].map((forme) => {
+      const liste = <ul>{toc.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>;
+      return <nav class={`docs-menu docs-menu-${forme}`} aria-label={t.onThisPage}>{forme === "etroit" ? <details><summary>{t.onThisPage}</summary>{liste}</details> : liste}</nav>;
+    })}
+    <article class="docs-article prose"><Content /></article>
+  </div>
 ) : (
   <div class="page"><div class="wrap prose">
     <h1>{titre(p.fm.title)}</h1>

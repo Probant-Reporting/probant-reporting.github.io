@@ -34,6 +34,8 @@ Exportez des tableaux lisibles pour Excel, ou des fichiers CSV, depuis **Import 
 
 Allez dans **Administration › Paramètres › Santé**. Chaque ligne montre **Bon**, **À regarder** ou **En panne**, et que faire. En bas de la page, un gestionnaire des espaces allume les **Alertes par e-mail** : l'outil envoie alors un e-mail quand une sauvegarde échoue, que le disque est presque plein ou qu'une tâche de fond s'arrête. Sur une installation neuve, elles sont allumées dès que les e-mails sont réglés. Sur une installation qui existait avant elles, elles restent éteintes tant qu'un gestionnaire des espaces ne les allume pas. Quand le serveur est éteint, l'outil ne peut prévenir personne.
 
+Pour vérifier ce que voit une personne, ouvrez son compte dans **Administration › Comptes** et cliquez sur **Voir en tant que cette personne**. Vous voyez ses menus, ses organisations et ses KPI, avec ses droits, sans rien pouvoir modifier. **Revenir à mon compte** termine la vue, et le journal la garde.
+
 ## Connecter des assistants IA
 
 Le serveur MCP est éteint par défaut. Allumez-le dans **Administration › Paramètres › Assistants**. Chaque personne connecte ensuite son propre assistant, par exemple Claude, avec un jeton personnel créé dans **Mon compte**. Un assistant a les droits de cette personne, jamais plus. Les lecteurs et les auditeurs ne font que lire. L'historique garde chaque appel.

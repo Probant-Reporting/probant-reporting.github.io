@@ -11,10 +11,18 @@ const groupes = (items: string[]) => {
 };
 const lien = (u: string) => (u.startsWith("/") ? chemin(u.replace(/^\/|\/$/g, ""), lang) : u);
 ---
-<div class="page"><div class="wrap prose">
+{/* toute la largeur, comme la documentation IT : la liste des versions à gauche, qui suit la lecture (Florent, 16/12/2026) */}
+<div class="docs docs-suivi wrap">
+  <header class="docs-titre">
   <h1>{w.title}</h1>
   <p class="lead">{w.lead}</p>
   <p class="suivre"><a href={fluxRss(lang)}>{w.rss}</a> · <a href={`${config.repo}/releases`} rel="noopener">{w.releases}</a> · <a href={chemin("get", lang)}>{w.get}</a></p>
+  </header>
+  {["etroit", "large"].map((forme) => {
+    const liste = <ul>{versions(lang).map((v) => <li><a href={`#${ancre(v.version)}-t`}>{w.version.replace("{version}", v.version)}</a></li>)}</ul>;
+    return <nav class={`docs-menu docs-menu-${forme}`} aria-label={w.title}>{forme === "etroit" ? <details><summary>{w.title}</summary>{liste}</details> : liste}</nav>;
+  })}
+  <article class="docs-article prose">
   {/* une version = une partie repliable ; la plus récente est ouverte. Une ancre (#v1-0-0) ouvre sa version
       (src/scripts/ui.js). */}
   {versions(lang).map((v, i) => (
@@ -41,4 +49,5 @@ const lien = (u: string) => (u.startsWith("/") ? chemin(u.replace(/^\/|\/$/g, ""
   ))}
   <h2>{w.updateTitle}</h2>
   <p set:html={enLigne(w.updateText, lien)} />
-</div></div>
+  </article>
+</div>
