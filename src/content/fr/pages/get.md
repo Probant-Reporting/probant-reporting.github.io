@@ -4,7 +4,7 @@ description: "Trois façons d'obtenir {name} : l'essayer sur votre ordinateur, l
 order: 2
 group: "Product"
 replis: true
-menu: true
+pleine: true
 lead: false
 ---
 

@@ -4,7 +4,7 @@ description: "Three ways to get {name}: try it on your computer, install it on a
 order: 2
 group: "Product"
 replis: true
-menu: true
+pleine: true
 lead: false
 ---
 
