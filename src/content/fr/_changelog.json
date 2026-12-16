@@ -4,7 +4,7 @@
   "entries": [
     {
       "version": "1.1.2",
-      "sourceHash": "c5dc266a1809",
+      "sourceHash": "ea980004a3fd",
       "sections": [
         {
           "title": "L'essentiel",
@@ -32,6 +32,7 @@
         {
           "title": "Sécurité",
           "items": [
+            "Django 5.2.20 (version de sécurité de la série maintenue à long terme) : corrige une injection SQL dans certaines recherches avec des signes pour cent, une faille de script intersite dans `truncatechars_html`, un empoisonnement du cache, les listes du mode expert (`/admin/`), et la partie SIG, que cet outil n'utilise pas. `pip-audit` ne trouve aucune autre faille connue dans les paquets.",
             "Le seau reste privé : le navigateur ne reçoit jamais d'adresse du seau. Chaque fichier passe par l'outil, avec les mêmes droits et les mêmes en-têtes que sur disque. L'outil n'écrase jamais un fichier. Le journal donne la cause d'une erreur du stockage, jamais la clé secrète.",
             "Le compteur des échecs de connexion (20 sur un compte, 15 minutes) reste désormais après un redéploiement et est partagé par toutes les copies de l'application. Des échecs qui arrivent au même instant peuvent compter pour un, comme avant."
           ]
