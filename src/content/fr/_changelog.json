@@ -3,6 +3,42 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "version": "1.1.2",
+      "sourceHash": "c5dc266a1809",
+      "sections": [
+        {
+          "title": "L'essentiel",
+          "items": [
+            "Fiche KPI : passer un KPI calculé à un type saisi se fait désormais en un seul enregistrement. L'outil retire la formule. Avant, l'enregistrement était refusé avec un message dans le bloc de la formule, caché dès qu'on choisit un autre type : rien ne semblait se passer.",
+            "Saisie : une ligne où l'on peut saisir une valeur au-dessus du niveau du KPI, sans valeur saisie à ce niveau, est un total. Elle ne s'affiche plus qu'avec **Affichage › Afficher les KPI calculés et consolidés**, comme les autres totaux. Une ligne avec une valeur saisie à ce niveau s'affiche toujours. Le fichier à remplir pour un import garde ces lignes.",
+            "Si le stockage des fichiers ne répond pas, la personne voit un message clair et l'outil n'enregistre rien, même en partie (option ci-dessous).",
+            "Nouveau : **Voir en tant que cette personne**, dans la fiche d'un compte (**Administration › Comptes**). Un administrateur voit l'outil exactement comme une autre personne de l'espace : menus, organisations, KPI, droits. Rien ne peut être modifié pendant la vue. Un bandeau sur chaque page et le nom en haut à droite disent de qui c'est la vue ; **Revenir à mon compte** la termine. Le journal note le début et la fin.",
+            "Panneau de saisie : la valeur d'abord, puis la définition, plus légère et en plus petits caractères. Les référentiels où le KPI apparaît sont tout en bas, sous **Présent dans**.",
+            "Filtres à liste de choix : cliquer sur le nom d'un choix fait désormais comme cliquer sur son rond ou sa case. Avant, cela pouvait fermer la liste sans rien choisir."
+          ]
+        },
+        {
+          "title": "Pour l'IT",
+          "items": [
+            "Nouvelle option pour une plateforme qui relance l'application à neuf à chaque déploiement et ne garde pas `/data` : les fichiers déposés (preuves, logo, imports en cours, gros exports) vont dans un seau privé d'un stockage compatible S3. Variables `FILES_S3_BUCKET`, `FILES_S3_ENDPOINT`, `FILES_S3_REGION`, `FILES_S3_PREFIX`, `FILES_S3_ACCESS_KEY_ID`, `FILES_S3_SECRET_ACCESS_KEY`, `FILES_S3_ADDRESSING_STYLE`. Éteinte par défaut ; absente de la version tout-en-un. Un seau ou un préfixe par installation, jamais partagé : l'outil marque le préfixe avec l'identifiant de l'installation et ne démarre pas sur le préfixe d'une autre installation. La clé d'accès a besoin de `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject`, `s3:AbortMultipartUpload` et `s3:ListBucket` sur le préfixe. `/sante/` répond 503 quand le seau ne répond pas. Guide d'installation, « Ranger les fichiers dans S3 ».",
+            "Avec cette option, les sauvegardes vont aussi dans le seau, sous `<prefix>/backups/` : les archives de chaque espace et du registre des comptes, l'historique des restaurations, la marque d'une restauration en cours, les résultats du contrôle de la nuit. Le format des archives et leur signature ne changent pas ; une sauvegarde faite sur disque se restaure dans le seau, et l'inverse. Une restauration interrompue par un déploiement est terminée au démarrage suivant, comme sur disque. `backup --list` et `restore <nom>` utilisent le seau. La copie externe fonctionne toujours : elle copie les archives du seau vers sa propre destination.",
+            "Nouvelle section du guide d'installation, « Installer sur une plateforme où l'application est jetable » : PostgreSQL, clé secrète fixe, `FILES_S3_*`, plusieurs copies de l'application, supervision avec `/sante/`.",
+            "**Administration › Paramètres › Santé** montre où sont les fichiers et les sauvegardes (dossier, ou seau et préfixe), et le dit quand le seau ne répond pas.",
+            "Si vous allumez l'option alors que des fichiers sont encore dans `/data/files`, l'outil ne déplace rien : le résumé du démarrage a une ligne `WARNING` avec le nombre de fichiers et ce qu'il faut faire, et **Administration › Paramètres › Santé** les montre. Copiez-les dans le seau avec les mêmes dossiers.",
+            "Restent dans `/data` avec cette option : la clé de l'assistant IA (l'administrateur la saisit de nouveau après un déploiement), les signes de vie des tâches de fond (réécrits à chaque démarrage) et les fichiers temporaires.",
+            "Le compteur des échecs de connexion passe de `/data/sign-in-attempts/` à la base de données (registre commun des comptes) : il reste après un redéploiement et toutes les copies de l'application le partagent. Une migration additive de la base (`espaces 0005`). Vous pouvez supprimer l'ancien dossier `sign-in-attempts/`."
+          ]
+        },
+        {
+          "title": "Sécurité",
+          "items": [
+            "Le seau reste privé : le navigateur ne reçoit jamais d'adresse du seau. Chaque fichier passe par l'outil, avec les mêmes droits et les mêmes en-têtes que sur disque. L'outil n'écrase jamais un fichier. Le journal donne la cause d'une erreur du stockage, jamais la clé secrète.",
+            "Le compteur des échecs de connexion (20 sur un compte, 15 minutes) reste désormais après un redéploiement et est partagé par toutes les copies de l'application. Des échecs qui arrivent au même instant peuvent compter pour un, comme avant."
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.1.1",
       "sourceHash": "080e682488b5",
       "sections": [

@@ -47,6 +47,8 @@ export const DOCS_OUTIL = {
       [", your identity provider if company sign-in is on, and the AI provider if an administrator turns the AI assistant on.", ", and your identity provider if company sign-in is on."],
       ["(STARTTLS and SSL), the AI assistant, and every", "(STARTTLS and SSL), and every"],
       ["Outgoing HTTPS of the tool (AI assistant, and the other HTTPS connections)", "Outgoing HTTPS connections of the tool"],
+      [" the key of the AI assistant (after a deploy, the administrator enters it again), the\n  signs", " the signs"],
+      ["What stays local: the key of the AI assistant (`ai-keys/`), which the administrator enters again after a deploy if\nthe AI assistant is on.", ""],
     ],
     // renvoi vers la version de l'autre langue : le site a son propre menu des langues
     autreLangue: /\s*French\s+version:\s+\[[^\]]+\]\([^)]+\)\.?/g,
@@ -77,6 +79,8 @@ export const DOCS_OUTIL = {
       [", votre fournisseur d'identité si la connexion d'entreprise est allumée, et le fournisseur d'IA si un administrateur allume l'assistant IA.", ", et votre fournisseur d'identité si la connexion d'entreprise est allumée."],
       ["(STARTTLS et SSL), l'assistant IA et\n", "(STARTTLS et SSL) et\n"],
       ["HTTPS sortant de l'outil (assistant IA, et les autres connexions HTTPS)", "Connexions HTTPS sortantes de l'outil"],
+      [" la clé de l'assistant IA (après un déploiement, l'administrateur la saisit de\n  nouveau), les signes", " les signes"],
+      ["Ce qui reste local : la clé de l'assistant IA (`ai-keys/`), que l'administrateur saisit de nouveau après un\ndéploiement si l'assistant IA est allumé.", ""],
     ],
     autreLangue: /\s*Version\s+anglaise(?:\s+de\s+référence)?\s?:\s+\[[^\]]+\]\([^)]+\)\.?/g,
   },
