@@ -1,0 +1,11 @@
+---
+// L'en-tête d'une page : une bande de la couleur de sa rubrique, sur toute la largeur de l'écran. La lune devant le
+// titre se remplit avec la lecture. « avant » : le fil d'Ariane ; le reste (introduction, liens) vient sous le titre.
+import Lune from "./Lune.astro";
+const { titre, id, class: classe = "page-tete" } = Astro.props;
+---
+<header class={classe}>
+  <slot name="avant" />
+  <h1 id={id}><span class="station"><Lune suit="page" /></span><span>{titre}</span></h1>
+  <slot />
+</header>

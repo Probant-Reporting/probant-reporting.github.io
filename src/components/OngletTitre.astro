@@ -1,0 +1,6 @@
+---
+// Le titre d'une partie de l'accueil, écrit sur l'onglet de sa chemise.
+import Lune from "./Lune.astro";
+const { id, titre } = Astro.props;
+---
+<div class="onglet-titre"><span class="station"><Lune suit="section" /></span><h2 id={id}>{titre}</h2></div>

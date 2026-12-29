@@ -3,6 +3,8 @@
 // Un guide prend la même mise en page que la documentation IT : titre sur toute la largeur, un seul panneau à gauche
 // (la liste des guides, et sous le guide ouvert ses parties, qui suivent la lecture : src/scripts/ui.js), l'article à
 // droite. Plus de sommaire à droite : deux panneaux de part et d'autre déroutaient (Florent, 25/11/2026).
+import PageTete from "./PageTete.astro";
+import Lune from "./Lune.astro";
 import { chemin, site, fichier } from "../lib/content";
 import { pagesDe, nom, titre } from "../lib/pages";
 import Icon from "./Icon.astro";
@@ -16,23 +18,21 @@ const toc = (p.headings || []).filter((h: any) => h.depth === 2);
 ---
 {kind === "guides" ? (
   <div class="docs docs-guide docs-suivi wrap">
-    <header class="docs-titre">
-      <p class="fil"><a href={chemin("guides", lang)}>{g.title}</a></p>
-      <h1>{titre(p.fm.title)}</h1>
+    <PageTete titre={titre(p.fm.title)} class="docs-titre">
+      <p class="fil" slot="avant"><a href={chemin("guides", lang)}>{g.title}</a></p>
       {p.fm.who && <p class="lead">{nom(p.fm.who)}</p>}
       <p class="pdf-lien"><a href={fichier(`pdf/probant-guides-${lang}.pdf`)} download><Icon name="download" />{g.pdf}<span class="sr">{" "}{g.pdfGuides}</span></a></p>
-    </header>
+    </PageTete>
     {["etroit", "large"].map((forme) => {
       const liste = <ul>{guides.map((x) => <li><a href={chemin(`guides/${x.slug}`, lang)} aria-current={x.slug === slug ? "page" : undefined}>{nom(x.fm.title)}</a>
-        {x.slug === slug && toc.length > 1 && <ul class="docs-parties" aria-label={t.onThisPage}>{toc.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>}</li>)}</ul>;
+        {x.slug === slug && toc.length > 1 && <ul class="docs-parties" aria-label={t.onThisPage}>{toc.map((h: any) => <li><a href={`#${h.slug}`}><Lune />{h.text}</a></li>)}</ul>}</li>)}</ul>;
       return <nav class={`docs-menu docs-menu-${forme}`} aria-label={g.all}>{forme === "etroit" ? <details><summary>{g.all}</summary>{liste}</details> : <><p class="docs-groupe">{g.rolesTitle}</p>{liste}</>}</nav>;
     })}
     <article class="docs-article prose"><Content /></article>
   </div>
 ) : (
   <div class={p.fm.pleine ? "page pleine" : "page"}><div class="wrap prose">
-    <h1>{titre(p.fm.title)}</h1>
-    {p.fm.lead !== false && p.fm.description && <p class="lead">{nom(p.fm.description)}</p>}
+    <PageTete titre={titre(p.fm.title)}>{p.fm.lead !== false && p.fm.description && <p class="lead">{nom(p.fm.description)}</p>}</PageTete>
     <Content />
   </div></div>
 )}

@@ -1,21 +1,29 @@
 // Couleurs du site et de l'outil reproduit, écrites une seule fois, en clair et en sombre.
-// Les couleurs de l'outil (noms français, comme dans static/css/outil.css) sont celles de sa palette fournie
-// « Ardoise », calculées par son propre code (parametres/couleurs.py : gamme, gamme_sombre).
+// Identité « Les chemises » (choisie par Florent le 29/12/2026) : une encre bleu nuit et cinq papiers de couleur, un par
+// rubrique. Les couleurs de l'outil reproduit (noms français, comme dans static/css/outil.css) gardent ses états ; sa
+// couleur principale suit l'encre du site, comme le ferait une installation avec sa propre charte.
 
 const clair = {
   // site
-  "--paper": "#F8F7F3", "--paper-2": "#EFEDE6", "--card": "#FFFFFF", "--ink": "#171A1F", "--ink-soft": "#555A62",
-  "--line": "#DAD7CE", "--line-strong": "#8A8880", "--brand-hover": "#586374", "--brand": "#334155", "--brand-text": "#334155", "--on-brand": "#FFFFFF",
-  "--band": "#334155", "--band-ink": "#FFFFFF", "--band-btn": "#F8F7F3", "--band-btn-hover": "#FFFFFF", "--band-btn-ink": "#171A1F", "--bezel": "#171A1F",
-  "--brand-tint": "#E9EAEC", "--mark": "#334155",
-  // outil (palette Ardoise)
-  "--principale-survol": "#586374", "--principale": "#334155", "--principale-claire": "#A9AFB8", "--principale-teinte": "#E9EAEC",
-  "--principale-pale": "#F5F6F6", "--accent-claire": "#8DC8E6", "--texte": "#0F172A", "--texte-doux": "#595F6D",
-  "--fond": "#F5F7FA", "--surface": "#FCFDFE", "--entete-table": "#FAFBFC", "--bord": "#E0E3E7", "--bord-doux": "#E7EAEE",
+  "--paper": "#FFFFFF", "--paper-2": "#F4F3F8", "--card": "#FFFFFF", "--ink": "#1B1A3D", "--ink-soft": "#474664",
+  "--line": "#DBDAE6", "--line-strong": "#75738F", "--brand-hover": "#3A3870", "--brand": "#1B1A3D", "--brand-text": "#2B34A8", "--on-brand": "#FFFFFF",
+  "--band": "#1B1A3D", "--band-ink": "#FFFFFF", "--band-btn": "#FBE08A", "--band-btn-hover": "#FFFFFF", "--band-btn-ink": "#1B1A3D", "--bezel": "#1B1A3D",
+  "--brand-tint": "#E9E7F7", "--mark": "#0A8577",
+  // chemises : le fond de chaque rubrique ; « -vif » : son onglet (et le bord du haut en sombre)
+  "--beurre": "#FBE08A", "--ciel": "#A9D2F0", "--saumon": "#F9B49E", "--lilas": "#CFC3F0", "--pistache": "#CBE0A4",
+  "--beurre-vif": "#FBE08A", "--ciel-vif": "#A9D2F0", "--saumon-vif": "#F9B49E", "--lilas-vif": "#CFC3F0", "--pistache-vif": "#CBE0A4",
+  "--sur-vif": "#1B1A3D", "--heros": "#FBE08A", "--heros-lune": "#FFF6D6", "--total": "#1B1A3D", "--cloture-vif": "#1B1A3D", "--sur-cloture": "#FFFFFF",
+  // réseau : la ligne des sites, celle des pays, celle du groupe
+  "--site": "#0A8577", "--pays": "#D94A08", "--groupe": "#1646D8",
+  "--ombre-cadre": "0 1px 2px rgba(27, 26, 61, .14), 0 16px 32px -20px rgba(27, 26, 61, .42)",
+  // outil
+  "--principale-survol": "#3A3870", "--principale": "#1B1A3D", "--principale-claire": "#B4B2D0", "--principale-teinte": "#E9E7F7",
+  "--principale-pale": "#F6F5FB", "--accent-claire": "#8DC8E6", "--texte": "#0F172A", "--texte-doux": "#595F6D",
+  "--fond": "#F8F7FB", "--surface": "#FFFFFF", "--entete-table": "#F8F7FB", "--bord": "#E0E3E7", "--bord-doux": "#E7EAEE",
   "--bord-fort": "#D2D5DB", "--neutre": "#E5E7EB", "--erreur": "#D92D20", "--erreur-texte": "#9B1C1C", "--erreur-teinte": "#FDECEC",
-  "--principale-texte": "#334155", "--principale-bord": "#334155", "--sur-principale": "#FFFFFF", "--contour": "#888C96",
-  "--bandeau": "#334155", "--sur-bandeau": "#FFFFFF", "--bandeau-filet": "#334155", "--bandeau-survol": "#2A3546",
-  "--bandeau-actif": "#FFFFFF", "--sur-bandeau-actif": "#334155", "--vert-pale": "#D7F3E6", "--vert-texte": "#0B6644",
+  "--principale-texte": "#2B34A8", "--principale-bord": "#1B1A3D", "--sur-principale": "#FFFFFF", "--contour": "#888C96",
+  "--bandeau": "#1B1A3D", "--sur-bandeau": "#FFFFFF", "--bandeau-filet": "#1B1A3D", "--bandeau-survol": "#3A3870",
+  "--bandeau-actif": "#FFFFFF", "--sur-bandeau-actif": "#1B1A3D", "--vert-pale": "#D7F3E6", "--vert-texte": "#0B6644",
   "--barre-valide": "#2E9E68", "--jaune-pale": "#FFF5C2", "--jaune-texte": "#6A5A00", "--barre-brouillon": "#E3B530",
   "--orange": "#A86F00", "--orange-pale": "#FFF1D6", "--orange-bord": "#E8C98A", "--orange-texte": "#7A4F00",
   "--bleu3": "#E2E9FD", "--bleu-texte": "#2B4596", "--surface-vive": "#FFFFFF", "--fond-logo": "#FFFFFF",
@@ -26,17 +34,24 @@ const clair = {
 };
 
 const sombre = {
-  "--paper": "#121418", "--paper-2": "#191C21", "--card": "#1E2127", "--ink": "#E8E9EC", "--ink-soft": "#A9ACB2",
-  "--line": "#2E3138", "--line-strong": "#7F8186", "--brand-hover": "#FFFFFF", "--brand": "#E8E9EC", "--brand-text": "#A5ABB4", "--on-brand": "#121418",
-  "--band": "#1D2433", "--band-ink": "#E8E9EC", "--band-btn": "#E8E9EC", "--band-btn-hover": "#FFFFFF", "--band-btn-ink": "#121418", "--bezel": "#7F8186",
-  "--brand-tint": "#1D2433", "--mark": "#A5ABB4",
-  "--principale-survol": "#354050", "--principale": "#3F4C5F", "--principale-claire": "#252F3F", "--principale-teinte": "#1D2433",
-  "--principale-pale": "#191F2C", "--accent-claire": "#0A537E", "--texte": "#DEE1E5", "--texte-doux": "#A9ACB2",
-  "--fond": "#141824", "--surface": "#20242F", "--entete-table": "#292D38", "--bord": "#353843", "--bord-doux": "#2C2F3A",
+  "--paper": "#13122B", "--paper-2": "#1D1C3C", "--card": "#201F42", "--ink": "#F3F2FC", "--ink-soft": "#C6C4DD",
+  "--line": "#3D3B66", "--line-strong": "#918FB8", "--brand-hover": "#FFFFFF", "--brand": "#FBE08A", "--brand-text": "#BFC3FF", "--on-brand": "#1B1A3D",
+  "--band": "#0B0A1C", "--band-ink": "#FFFFFF", "--band-btn": "#FBE08A", "--band-btn-hover": "#FFFFFF", "--band-btn-ink": "#1B1A3D", "--bezel": "#918FB8",
+  "--brand-tint": "#35335F", "--mark": "#46CDBA",
+  // chemises : le fond de chaque rubrique ; « -vif » : son onglet (et le bord du haut en sombre)
+  "--beurre": "#3B3843", "--ciel": "#363D59", "--saumon": "#3F3446", "--lilas": "#3D3A59", "--pistache": "#333846",
+  "--beurre-vif": "#FBE08A", "--ciel-vif": "#A9D2F0", "--saumon-vif": "#F9B49E", "--lilas-vif": "#CFC3F0", "--pistache-vif": "#CBE0A4",
+  "--sur-vif": "#1B1A3D", "--heros": "#1D1C3C", "--heros-lune": "#17162F", "--total": "#FBE08A", "--cloture-vif": "#F3F2FC", "--sur-cloture": "#1B1A3D",
+  // réseau : la ligne des sites, celle des pays, celle du groupe
+  "--site": "#46CDBA", "--pays": "#FF9560", "--groupe": "#93A9FF",
+  "--ombre-cadre": "0 1px 2px rgba(0, 0, 0, .3), 0 16px 32px -20px rgba(0, 0, 0, .7)",
+  "--principale-survol": "#5E5BAC", "--principale": "#4B4892", "--principale-claire": "#4B4892", "--principale-teinte": "#35335F",
+  "--principale-pale": "#26254B", "--accent-claire": "#0A537E", "--texte": "#DEE1E5", "--texte-doux": "#A9ACB2",
+  "--fond": "#1A1937", "--surface": "#201F42", "--entete-table": "#2A294F", "--bord": "#353843", "--bord-doux": "#2C2F3A",
   "--bord-fort": "#4C4F59", "--neutre": "#30343E", "--erreur": "#D92D20", "--erreur-texte": "#E77D75", "--erreur-teinte": "#4C262B",
-  "--principale-texte": "#A5ABB4", "--principale-bord": "#78828F", "--sur-principale": "#FFFFFF", "--contour": "#7E8088",
-  "--bandeau": "#20242F", "--sur-bandeau": "#DEE1E5", "--bandeau-filet": "#78828F", "--bandeau-survol": "#191F2C",
-  "--bandeau-actif": "#1D2433", "--sur-bandeau-actif": "#DEE1E5", "--vert-pale": "#1D423D", "--vert-texte": "#0EC97E",
+  "--principale-texte": "#BFC3FF", "--principale-bord": "#918FB8", "--sur-principale": "#FFFFFF", "--contour": "#7E8088",
+  "--bandeau": "#0B0A1C", "--sur-bandeau": "#DEE1E5", "--bandeau-filet": "#0B0A1C", "--bandeau-survol": "#191F2C",
+  "--bandeau-actif": "#F3F2FC", "--sur-bandeau-actif": "#1B1A3D", "--vert-pale": "#1D423D", "--vert-texte": "#0EC97E",
   "--barre-valide": "#2E9E68", "--jaune-pale": "#433E2F", "--jaune-texte": "#E3B530", "--barre-brouillon": "#E3B530",
   "--orange": "#D98E04", "--orange-pale": "#443B31", "--orange-bord": "#846334", "--orange-texte": "#E8A23A",
   "--bleu3": "#2E3752", "--bleu-texte": "#86A0F2", "--surface-vive": "#272A36", "--fond-logo": "#EEF0F2",

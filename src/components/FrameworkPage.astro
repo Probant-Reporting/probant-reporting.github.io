@@ -1,5 +1,6 @@
 ---
 // Un modèle de la bibliothèque : ses KPI par thème, avec unité, type et formule (données de l'outil).
+import PageTete from "./PageTete.astro";
 import { chemin, site, donnees } from "../lib/content";
 import { titre } from "../lib/pages";
 import Icon from "./Icon.astro";
@@ -17,9 +18,10 @@ const unite = (u: string) => { const r = /^(list|table|liste|tableau)\s?: (.+)$/
 const jour = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : d);
 ---
 <div class="page large"><div class="wrap prose">
-  <p class="fil"><a href={chemin("frameworks", lang)}>{t.title}</a></p>
-  <h1>{titre(m.name)}</h1>
-  <p class="lead">{m.text}</p>
+  <PageTete titre={titre(m.name)}>
+    <p class="fil" slot="avant"><a href={chemin("frameworks", lang)}>{t.title}</a></p>
+    <p class="lead">{m.text}</p>
+  </PageTete>
   {m.themes.map((th: any, i: number) => (
     <div class="theme-modele">
       <h2 id={`theme-${i + 1}`} tabindex="-1">{th.name}</h2>

@@ -102,7 +102,7 @@
     "ip": "Contenus",
     "ipText": "Les écrans de ce site sont des copies ou des captures de l'outil, avec des données inventées. Les noms des organisations et des personnes sont inventés.",
     "fonts": "Polices",
-    "fontsText": "Source Sans 3 et Source Serif 4, sous licence SIL Open Font License 1.1. Les polices sont servies par ce site.",
+    "fontsText": "Libre Franklin et Zilla Slab, sous licence SIL Open Font License 1.1. Les polices sont servies par ce site.",
     "licence": "Licence du logiciel",
     "licenceText": "{name} est un logiciel libre, publié sous la licence GNU Affero General Public License, version 3 ou ultérieure (AGPL-3.0-or-later). Son code source est sur GitHub.",
     "licenceLink": "Code source de {name}"
@@ -409,7 +409,18 @@
       "title": "Saisie",
       "langs": "Langues de l'interface"
     },
-    "frameLabel": "Reproduction de l'outil, avec des données fictives"
+    "frameLabel": "Reproduction de l'outil, avec des données fictives",
+    "network": {
+      "label": "Les sites remontent vers les pays, puis vers le groupe",
+      "sites": [
+        "Siège",
+        "Nantes",
+        "Valencia",
+        "Bilbao"
+      ],
+      "count": "kWh, {n} sites validés sur 4",
+      "countShort": "kWh, {n} validés sur 4"
+    }
   },
   "installer": {
     "frameLabel": "Reproduction de l'outil : installer un référentiel depuis la bibliothèque",

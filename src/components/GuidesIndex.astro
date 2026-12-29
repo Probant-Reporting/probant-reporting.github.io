@@ -2,6 +2,7 @@
 // Une seule page pour les guides par rôle et la documentation de l'équipe informatique (décision du 23/11/2026).
 // Des cartes compactes, titre et phrase l'un sous l'autre : la liste à deux colonnes obligeait l'œil à sauter un
 // grand vide. La documentation IT est d'un seul tenant, sans sous-sections (relecture de Florent du 25/11/2026).
+import PageTete from "./PageTete.astro";
 import Icon from "./Icon.astro";
 import { chemin, site, fichier } from "../lib/content";
 import { pagesDe, nom } from "../lib/pages";
@@ -13,7 +14,7 @@ const docs = pagesDe("docs", lang).filter((d) => d.slug !== "index");
 const descriptions = (await import("../lib/content")).donnees(lang, "doc_descriptions").descriptions;
 ---
 <div class="page large guides-index"><div class="wrap">
-  <h1>{g.title}</h1>
+  <PageTete titre={g.title} />
 
   <section aria-labelledby="g-roles">
     <h2 id="g-roles">{g.rolesTitle}</h2>

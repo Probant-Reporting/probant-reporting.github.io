@@ -42,7 +42,8 @@ export const SEUIL = 0.2; // commentaire demandé au-delà de 20 % d'écart avec
 export const somme = (valeurs) => (valeurs.some((v) => v == null) ? null : valeurs.reduce((a, b) => a + b, 0));
 export const sommePartielle = (valeurs) => valeurs.filter((v) => v != null).reduce((a, b) => a + b, 0);
 export const ecart = (v, n1) => (v == null || !n1 ? null : (v - n1) / n1);
-export const nombre = (v, lang = "en") => (v == null ? "–" : new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(v));
+// l'espace fine du français (U+202F) est presque invisible dans la police du site : une espace insécable la remplace
+export const nombre = (v, lang = "en") => (v == null ? "–" : new Intl.NumberFormat(lang, { maximumFractionDigits: 0 }).format(v).replace(/\u202F/g, "\u00A0"));
 export const pourcent = (r, lang = "en", decimales = 1) =>
   r == null ? "–" : new Intl.NumberFormat(lang, { style: "percent", minimumFractionDigits: decimales, maximumFractionDigits: decimales }).format(r);
 export const ecartTexte = (r, lang = "en") =>

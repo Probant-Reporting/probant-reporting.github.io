@@ -208,6 +208,8 @@ function demarrer(racine) {
     const vue = etat.onglet === "entry" ? vueSaisie() : etat.onglet === "dashboard" ? vueTableau() : vueCoherence();
     racine.innerHTML = `${entete()}<div class="scene${etat.ouvert ? " ouverte" : ""}"><div class="pad" id="sb-vue" role="tabpanel" aria-labelledby="sb-tab-${etat.onglet}">${vue}</div>${etat.ouvert && etat.onglet === "entry" ? panneau() : ""}</div>`;
     racine.dataset.pret = "1";
+    // la carte du réseau, au-dessus, suit l'électricité des quatre sites (src/scripts/reseau.js)
+    document.dispatchEvent(new CustomEvent("essai", { detail: SITES.map((s) => ({ v: cel(s, "elec").v, s: cel(s, "elec").s })) }));
     majRoles();
     if (focus) racine.querySelector(focus)?.focus();
   }

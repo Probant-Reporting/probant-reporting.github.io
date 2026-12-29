@@ -56,9 +56,11 @@ Copyright (C) 2026 Florent Liaigre.
   source and build the website to see how it works.
 - **Documentation, library and release notes copied from the tool** (`src/content/en/docs/`, `_library.json`,
   `_changelog.json`, and the role guides in `src/content/en/guides/`): GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later), as in the repository of the tool.
-- **Fonts.** Source Sans 3 and Source Serif 4, SIL Open Font License 1.1. The licence texts are next to the font
-  files: [`public/fonts/OFL-source-sans-3.txt`](public/fonts/OFL-source-sans-3.txt) and
-  [`public/fonts/OFL-source-serif-4.txt`](public/fonts/OFL-source-serif-4.txt).
+- **Fonts.** SIL Open Font License 1.1, with the licence texts next to the font files. The website uses Libre Franklin
+  ([`public/fonts/OFL-libre-franklin.txt`](public/fonts/OFL-libre-franklin.txt)) and Zilla Slab
+  ([`public/fonts/OFL-zilla-slab.txt`](public/fonts/OFL-zilla-slab.txt)). The PDF guides use Source Sans 3
+  ([`qa/fonts/OFL-source-sans-3.txt`](qa/fonts/OFL-source-sans-3.txt)) and Source Serif 4
+  ([`qa/fonts/OFL-source-serif-4.txt`](qa/fonts/OFL-source-serif-4.txt)).
 - **Icons.** Lucide, ISC licence (some icons come from Feather, MIT licence):
   [`src/lib/LICENSE-lucide.txt`](src/lib/LICENSE-lucide.txt).
 - **Build tools.** Astro and the other packages of `package.json` keep their own licences.

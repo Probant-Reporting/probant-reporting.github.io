@@ -6,14 +6,12 @@ import Sandbox from "./Sandbox.astro";
 import Mock from "./Mock.astro";
 import ContactForm from "./ContactForm.astro";
 import FrameworkInstaller from "./FrameworkInstaller.astro";
+import OngletTitre from "./OngletTitre.astro";
+import Reseau from "./Reseau.astro";
 import { site, chemin, fichier } from "../lib/content";
 const { lang, theme: c, page = "" } = Astro.props;
 const t = site(lang);
-// Les sections entre le haut de page et la clôture alternent fond teinté et fond de page. L'alternance se calcule
-// ici, dans l'ordre d'affichage : une section facultative absente (la norme VS, les assistants IA) ne met donc
-// jamais deux fonds identiques côte à côte.
-let rang = 0;
-const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
+// Chaque partie est une chemise : son titre est écrit sur l'onglet, sa couleur vient de son nom (src/styles/chemises.css).
 ---
 {/* Haut de page : l'essai de l'outil, directement. L'ancre #try reste valable. */}
 <section class="hero" aria-labelledby="titre">
@@ -21,6 +19,7 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
     <div class="hero-texte">
       <h1 id="titre">{c.hero.title}</h1>
       <p class="lead">{c.hero.lead}</p>
+      <Reseau lang={lang} />
     </div>
     <div class="hero-essai" id="try">
       <h2 class="sr">{c.try.title}</h2>
@@ -31,9 +30,10 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
 </section>
 
 {/* Les messages : onglets à lecture automatique avec JavaScript ; sans JavaScript, tout s'affiche à la suite */}
-<section class={bande()} id="features" aria-labelledby="features-t">
+<section class="chemise" id="features" aria-labelledby="features-t">
+  <OngletTitre id="features-t" titre={c.featuresHead.title} />
   <div class="wrap">
-    <div class="head"><h2 id="features-t">{c.featuresHead.title}</h2>{c.featuresHead.lead && <p>{c.featuresHead.lead}</p>}</div>
+    {c.featuresHead.lead && <p class="chemise-intro">{c.featuresHead.lead}</p>}
     <div class="onglets-auto" data-onglets-auto>
       <div class="oa-nav tool" data-js-seul hidden>
         <div class="sous-onglets" role="tablist" aria-labelledby="features-t">
@@ -68,10 +68,10 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
 
 {/* Norme volontaire VS : les deux modèles de la bibliothèque et l'export vers le classeur officiel de l'EFRAG */}
 {c.vs && (
-<section class={bande()} id="vs" aria-labelledby="vs-t">
+<section class="chemise" id="vs" aria-labelledby="vs-t">
+  <OngletTitre id="vs-t" titre={c.vs.title} />
   <div class="wrap duo">
     <div>
-      <h2 id="vs-t">{c.vs.title}</h2>
       <p class="duo-lead">{c.vs.lead}</p>
       <ul class="ticks">{c.vs.points.map((p: string) => <li>{p}</li>)}</ul>
       <p class="cta-row"><a class="btn ghost" href={chemin("frameworks", lang)}>{c.vs.cta}<Icon name="arrow" /></a></p>
@@ -94,9 +94,9 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
 )}
 
 {/* Référentiels : l'assistant d'installation de l'outil, avec les vrais modèles de la bibliothèque */}
-<section class={bande()} id="frameworks" aria-labelledby="frameworks-t">
+<section class="chemise" id="frameworks" aria-labelledby="frameworks-t">
+  <OngletTitre id="frameworks-t" titre={c.frameworks.title} />
   <div class="wrap">
-    <div class="head"><h2 id="frameworks-t">{c.frameworks.title}</h2></div>
     <FrameworkInstaller lang={lang} />
     <div class="propre-ref">
       <h3>{c.frameworks.ownTitle}</h3>
@@ -105,9 +105,9 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
   </div>
 </section>
 
-<section class={bande()} id="roles" aria-labelledby="roles-t">
+<section class="chemise" id="roles" aria-labelledby="roles-t">
+  <OngletTitre id="roles-t" titre={c.roles.title} />
   <div class="wrap">
-    <div class="head"><h2 id="roles-t">{c.roles.title}</h2></div>
     <div class="matrice-defile" tabindex="0" role="region" aria-label={c.roles.tableLabel}>
       <table class="matrice">
         <thead><tr><th scope="col" class="m-role"><span class="sr">{c.roles.title}</span></th>{c.roles.columns.map((x: string) => <th scope="col">{x}</th>)}<th scope="col">{c.roles.changesLabel}</th></tr></thead>
@@ -138,10 +138,10 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
 
 {/* Assistants IA : le serveur MCP de l'outil (éteint par défaut, droits de la personne) */}
 {c.assistant && (
-<section class={bande()} id="assistant" aria-labelledby="assistant-t">
+<section class="chemise" id="assistant" aria-labelledby="assistant-t">
+  <OngletTitre id="assistant-t" titre={c.assistant.title} />
   <div class="wrap duo">
     <div>
-      <h2 id="assistant-t">{c.assistant.title}</h2>
       <p class="duo-lead">{c.assistant.lead}</p>
     </div>
     <dl class="specs" aria-label={c.assistant.tableLabel}>{c.assistant.specs.map((x: any) => <div><dt>{x.term}</dt><dd>{x.value}</dd></div>)}</dl>
@@ -149,11 +149,11 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
 </section>
 )}
 
-<section class={bande()} id="free" aria-labelledby="free-t">
+<section class="chemise" id="free" aria-labelledby="free-t">
+  <OngletTitre id="free-t" titre={c.free.title} />
   <div class="wrap prix">
     <p class="prix-montant" aria-hidden="true">{c.free.price}</p>
     <div class="prix-texte">
-      <h2 id="free-t">{c.free.title}</h2>
       <p>{c.free.text}</p>
       <h3>{c.free.provideTitle}</h3>
       <p>{c.free.provide.join(" ")}</p>
@@ -162,9 +162,9 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
   </div>
 </section>
 
-<section class={bande()} id="faq" aria-labelledby="faq-t">
+<section class="chemise" id="faq" aria-labelledby="faq-t">
+  <OngletTitre id="faq-t" titre={c.faq.title} />
   <div class="wrap">
-    <div class="head"><h2 id="faq-t">{c.faq.title}</h2></div>
     <div class="faq tool">
       {c.faq.items.map((q: any) => <details class="repli"><summary>{q.q}</summary><p>{q.a}</p></details>)}
     </div>
@@ -173,9 +173,10 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
 
 {/* Obtenir l'outil : les trois chemins de la page « Get », et la visite guidée. Jamais de vrais écrans sur l'accueil
     (décision de Florent) : ils sont dans la visite guidée. */}
-<section class={bande()} id="get" aria-labelledby="get-t">
+<section class="chemise" id="get" aria-labelledby="get-t">
+  <OngletTitre id="get-t" titre={c.get.title} />
   <div class="wrap">
-    <div class="head"><h2 id="get-t">{c.get.title}</h2><p>{c.get.lead}</p></div>
+    <p class="chemise-intro">{c.get.lead}</p>
     <ul class="cartes-liens obtenir">
       {c.get.paths.map((p: any) => <li><a href={`${chemin("get", lang)}#${p.anchor}`}><b>{p.title}</b><span>{p.text}</span></a></li>)}
     </ul>
@@ -183,9 +184,9 @@ const bande = () => (rang++ % 2 === 0 ? "band" : undefined);
   </div>
 </section>
 
-<section class="closing" id="contact" aria-labelledby="cta-t">
+<section class="chemise closing" id="contact" aria-labelledby="cta-t">
+  <OngletTitre id="cta-t" titre={c.cta.title} />
   <div class="wrap">
-    <h2 id="cta-t">{c.cta.title}</h2>
     <p>{c.cta.text}</p>
     <ContactForm lang={lang} dark />
   </div>

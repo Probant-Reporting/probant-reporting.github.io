@@ -22,7 +22,9 @@ const pages = [...plan.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]
 // l'accueil de chaque langue (« / », « /fr/ ») : l'essai et l'assistant d'installation y sont essayés
 const accueils = pages.filter((p) => /^\/(?:[a-z]{2}\/)?$/.test(p));
 pages.push("/404.html");
-for (const scheme of ["light", "dark"]) for (const width of [1280, 768, 360, 320]) {
+// quatre onglets de navigateur à la fois : chacun prend le réglage suivant (apparence et largeur), rien n'est sauté
+const reglages = ["light", "dark"].flatMap((scheme) => [1280, 768, 360, 320].map((width) => [scheme, width]));
+async function controler([scheme, width]) {
   const ctx = await b.newContext({ viewport: { width, height: 800 }, colorScheme: scheme, reducedMotion: "reduce" });
   const p = await ctx.newPage();
   for (const page of pages) {
@@ -49,6 +51,7 @@ for (const scheme of ["light", "dark"]) for (const width of [1280, 768, 360, 320
   }
   await ctx.close();
 }
+await Promise.all(Array.from({ length: 4 }, async () => { while (reglages.length) await controler(reglages.shift()); }));
 await b.close();
 console.log(total ? `${total} problem(s).` : `No accessibility problem found by axe-core (${pages.length} pages, ${accueils.length} language(s)).`);
 process.exit(total ? 1 : 0);

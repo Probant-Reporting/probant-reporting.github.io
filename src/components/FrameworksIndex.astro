@@ -1,6 +1,7 @@
 ---
 // La bibliothèque : les modèles, présentés comme dans l'outil (écran « Install from the library »).
 // Données : src/content/<langue>/_library.json, synchronisé depuis l'outil.
+import PageTete from "./PageTete.astro";
 import { chemin, site, donnees } from "../lib/content";
 import { nom } from "../lib/pages";
 const { lang } = Astro.props;
@@ -9,8 +10,7 @@ const lib = donnees(lang, "library");
 const couleurs = ["#2A78D6", "#0A6E6C", "#9D5516", "#5B4FB3"]; // mêmes pastilles que l'assistant d'installation
 ---
 <div class="page large"><div class="wrap">
-  <h1>{t.title}</h1>
-  <p class="lead">{nom(t.lead)}</p>
+  <PageTete titre={t.title}><p class="lead">{nom(t.lead)}</p></PageTete>
   <div class="tool bibliotheque-modeles">
     <ul class="grille-modeles">
       {lib.templates.map((m: any, i: number) => (

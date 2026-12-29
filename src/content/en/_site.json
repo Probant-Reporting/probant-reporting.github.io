@@ -102,7 +102,7 @@
     "ip": "Content",
     "ipText": "The screens on this site are copies or screenshots of the tool with made-up data. The names of organisations and people are invented.",
     "fonts": "Fonts",
-    "fontsText": "Source Sans 3 and Source Serif 4, SIL Open Font License 1.1. The fonts are served by this site.",
+    "fontsText": "Libre Franklin and Zilla Slab, SIL Open Font License 1.1. The fonts are served by this site.",
     "licence": "Software licence",
     "licenceText": "{name} is free software, published under the GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later). Its source code is on GitHub.",
     "licenceLink": "Source code of {name}"
@@ -409,7 +409,18 @@
       "title": "Data entry",
       "langs": "Interface languages"
     },
-    "frameLabel": "Reproduction of the tool, with fictitious data"
+    "frameLabel": "Reproduction of the tool, with fictitious data",
+    "network": {
+      "label": "Sites roll up to countries, then to the group",
+      "sites": [
+        "Head office",
+        "Nantes",
+        "Valencia",
+        "Bilbao"
+      ],
+      "count": "kWh, {n} of 4 sites validated",
+      "countShort": "kWh, {n} of 4 validated"
+    }
   },
   "installer": {
     "frameLabel": "Reproduction of the tool: install a framework from the library",

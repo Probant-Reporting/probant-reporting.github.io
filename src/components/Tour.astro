@@ -2,6 +2,7 @@
 // Visite guidée par rôle : les vrais écrans de l'outil, avec la société fictive de la démo
 // (src/content/<langue>/_tour.json). Un rôle = une section avec son ancre (/tour/#auditor), reliée au sommaire du haut :
 // tout se lit sans JavaScript. Les captures sont dans public/tour/ ; elles se refont avec qa/tour-shots.mjs.
+import PageTete from "./PageTete.astro";
 import Icon from "./Icon.astro";
 import ToolLoop from "./ToolLoop.astro";
 import { chemin, fichier, donnees, site } from "../lib/content";
@@ -12,8 +13,7 @@ const t = site(lang);
 const etape = (n: number, total: number) => v.stepLabel.replace("{n}", String(n)).replace("{total}", String(total));
 ---
 <div class="page large visite"><div class="wrap">
-  <h1>{v.title}</h1>
-  <p class="lead">{nom(v.lead)}</p>
+  <PageTete titre={v.title}><p class="lead">{nom(v.lead)}</p></PageTete>
   <div class="visite-boucle"><ToolLoop lang={lang} /></div>
   <nav class="visite-roles" id="roles" aria-labelledby="visite-roles-t">
     <h2 id="visite-roles-t">{v.rolesTitle}</h2>

@@ -280,7 +280,7 @@ async function manuelIT(lang) {
 }
 
 // ── Page HTML ────────────────────────────────────────────────────────────────────────────────────────────────
-const police = (f) => pathToFileURL(join(SITE, "public", "fonts", f)).href;
+const police = (f) => pathToFileURL(join(SITE, "qa", "fonts", f)).href;
 const CSS = `
 @font-face { font-family: "Source Sans 3"; font-weight: 400; src: url("${police("source-sans-3-latin-400-normal.woff2")}"); }
 @font-face { font-family: "Source Sans 3"; font-weight: 400; src: url("${police("source-sans-3-latin-ext-400-normal.woff2")}"); unicode-range: U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }

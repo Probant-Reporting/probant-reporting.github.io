@@ -1,5 +1,6 @@
 ---
 // « What's new » : une entrée par version de l'outil (src/content/<langue>/_changelog.json, voir src/lib/changelog.ts).
+import PageTete from "./PageTete.astro";
 import { chemin, fluxRss, site, config } from "../lib/content";
 import { versions, ancre, enLigne, dateLongue } from "../lib/changelog";
 const { lang } = Astro.props;
@@ -12,9 +13,10 @@ const groupes = (items: string[]) => {
 const lien = (u: string) => (u.startsWith("/") ? chemin(u.replace(/^\/|\/$/g, ""), lang) : u);
 ---
 <div class="page pleine"><div class="wrap prose">
-  <h1>{w.title}</h1>
-  <p class="lead">{w.lead}</p>
-  <p class="suivre"><a href={fluxRss(lang)}>{w.rss}</a> · <a href={`${config.repo}/releases`} rel="noopener">{w.releases}</a> · <a href={chemin("get", lang)}>{w.get}</a></p>
+  <PageTete titre={w.title}>
+    <p class="lead">{w.lead}</p>
+    <p class="suivre"><a href={fluxRss(lang)}>{w.rss}</a> · <a href={`${config.repo}/releases`} rel="noopener">{w.releases}</a> · <a href={chemin("get", lang)}>{w.get}</a></p>
+  </PageTete>
   {/* une version = une partie repliable ; la plus récente est ouverte. Une ancre (#v1-0-0) ouvre sa version
       (src/scripts/ui.js). */}
   {versions(lang).map((v, i) => (

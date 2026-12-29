@@ -1,6 +1,7 @@
 ---
 // Toutes les pages du site, pour toutes les langues, à partir des fichiers de contenu.
 import Base from "../layouts/Base.astro";
+import PageTete from "../components/PageTete.astro";
 import ThemePage from "../components/ThemePage.astro";
 import Icon from "../components/Icon.astro";
 import ContactForm from "../components/ContactForm.astro";
@@ -70,15 +71,14 @@ const p = config.publisher;
 
   {kind === "contact" && (
     <div class="page"><div class="wrap">
-      <h1>{t.contact.title}</h1>
-      <p class="lead">{t.contact.lead}</p>
+      <PageTete titre={t.contact.title}><p class="lead">{t.contact.lead}</p></PageTete>
       <ContactForm lang={lang} />
     </div></div>
   )}
 
   {kind === "legal" && (
     <div class="page"><div class="wrap">
-      <h1>{t.legal.title}</h1>
+      <PageTete titre={t.legal.title} />
       <h2>{t.legal.publisher}</h2>
       <dl>
         <div><dt>{t.legal.company}</dt><dd>{p.company}</dd></div>
@@ -97,8 +97,7 @@ const p = config.publisher;
 
   {kind === "privacy" && (
     <div class="page"><div class="wrap">
-      <h1>{t.privacy.title}</h1>
-      <p class="lead">{t.privacy.lead}</p>
+      <PageTete titre={t.privacy.title}><p class="lead">{t.privacy.lead}</p></PageTete>
       {t.privacy.items.map((i: any) => <><h2>{i.title}</h2><p>{i.text}</p></>)}
       <p class="note"><a href={chemin("contact", lang)}>{t.footer.contact}</a></p>
     </div></div>

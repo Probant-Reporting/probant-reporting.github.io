@@ -2,12 +2,14 @@
 // Gabarit commun à toutes les pages : en-tête, pied de page, couleurs, polices, référencement.
 import "../styles/site.css";
 import "../styles/tool.css";
-import { cssTokens } from "../lib/tokens.mjs";
+import "../styles/chemises.css";
+import { cssTokens, couleurs } from "../lib/tokens.mjs";
 import { pagesDe, nom } from "../lib/pages";
 import { languesDe } from "../lib/routes";
 import { config, site, defaultLang, chemin, fichier, absolu, themes, themeSlugs, cheminTheme, homeTheme, fluxRss, locale } from "../lib/content";
 import Logo from "../components/Logo.astro";
 import Icon from "../components/Icon.astro";
+import Lune from "../components/Lune.astro";
 
 const { lang, title, description, page = "", home = false, noindex = false, jsonld = null } = Astro.props;
 const t = site(lang);
@@ -21,7 +23,7 @@ const autres = languesDe(page, lang).slice(1);
 const liens = slugs.length > 1
   ? slugs.map((s) => ({ href: cheminTheme(s, lang), texte: themes(lang)[s].navLabel, courant: page === (s === homeTheme(lang) ? "" : s) }))
   : [["videos", t.nav.videos], ["tour", t.nav.tour], ["frameworks", t.nav.frameworks], ["guides", t.nav.guides]].map(([id, texte]) =>
-      id.startsWith("#") ? { href: ancre(id.slice(1)), texte, courant: false } : { href: chemin(id, lang), texte, courant: page === id || page.startsWith(id + "/") });
+      id.startsWith("#") ? { href: ancre(id.slice(1)), texte, courant: false } : { href: chemin(id, lang), texte, rub: id, courant: page === id || page.startsWith(id + "/") });
 // pied de page : toutes les pages, en quatre colonnes
 const titreDe = (k: string, s: string) => { const p = pagesDe(k, lang).find((x) => x.slug === s); return p ? nom(p.fm.title) : s; };
 const colonnes = [
@@ -33,10 +35,11 @@ const colonnes = [
 const police = (f: string) => fichier(`fonts/${f}.woff2`);
 const latin = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
 const etendu = "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
-const face = (famille: string, nom: string, graisse: number) =>
-  `@font-face{font-family:"${famille}";font-style:normal;font-weight:${graisse};font-display:swap;src:url("${police(`${nom}-latin-${graisse}-normal`)}") format("woff2");unicode-range:${latin}}` +
-  `@font-face{font-family:"${famille}";font-style:normal;font-weight:${graisse};font-display:swap;src:url("${police(`${nom}-latin-ext-${graisse}-normal`)}") format("woff2");unicode-range:${etendu}}`;
-const polices = face("Source Sans 3", "source-sans-3", 400) + face("Source Sans 3", "source-sans-3", 600) + face("Source Sans 3", "source-sans-3", 700) + face("Source Serif 4", "source-serif-4", 600);
+const face = (famille: string, nom: string, fichierGraisse: string, graisses: string) =>
+  [["latin", latin], ["latin-ext", etendu]].map(([jeu, plage]) => `@font-face{font-family:"${famille}";font-style:normal;font-weight:${graisses};font-display:swap;src:url("${police(`${nom}-${jeu}-${fichierGraisse}-normal`)}") format("woff2");unicode-range:${plage}}`).join("");
+const polices = face("Libre Franklin", "libre-franklin", "wght", "100 900") + face("Zilla Slab", "zilla-slab", "700", "700");
+// rubrique de la page : elle donne sa couleur à l'en-tête, et sa lune du menu suit la lecture
+const rubrique = page.startsWith("docs") ? "guides" : ["videos", "tour", "frameworks", "guides"].find((r) => page === r || page.startsWith(r + "/"));
 ---
 <!doctype html>
 <html lang={lang} class="no-js">
@@ -65,12 +68,10 @@ const polices = face("Source Sans 3", "source-sans-3", 400) + face("Source Sans 
     <link rel="icon" href={fichier("favicon-48.png")} type="image/png" sizes="48x48" />
     <link rel="icon" href={fichier("favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={fichier("apple-touch-icon.png")} />
-    <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
-    <link rel="preload" href={police("source-serif-4-latin-600-normal")} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={police("source-sans-3-latin-400-normal")} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={police("source-sans-3-latin-600-normal")} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={police("source-sans-3-latin-700-normal")} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content={couleurs.clair["--card"]} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={couleurs.sombre["--card"]} media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={police("zilla-slab-latin-700-normal")} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={police("libre-franklin-latin-wght-normal")} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={cssTokens + polices}></style>
     <script is:inline>
       // apparence : le choix de la personne (gardé sur son appareil), sinon l'apparence claire (décision de Florent du 23/11/2026) ; sans JavaScript, celle du système
@@ -78,14 +79,14 @@ const polices = face("Source Sans 3", "source-sans-3", 400) + face("Source Sans 
     </script>
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   </head>
-  <body>
+  <body data-rubrique={rubrique}>
     <a class="skip" href="#main">{t.skip}</a>
     <header class="top">
       <div class="wrap">
         <Logo href={racine} />
         <nav class="main-nav" aria-label={t.nav.label}>
           <ul>
-            {liens.map((l) => <li><a href={l.href} aria-current={l.courant ? "page" : undefined}>{l.texte}</a></li>)}
+            {liens.map((l) => <li data-r={l.rub}><a href={l.href} aria-current={l.courant ? "page" : undefined}><Lune p={l.rub === rubrique ? .14 : 0} suit={l.rub === rubrique ? "rubrique" : undefined} />{l.texte}</a></li>)}
           </ul>
         </nav>
         <div class="tools">
@@ -105,7 +106,7 @@ const polices = face("Source Sans 3", "source-sans-3", 400) + face("Source Sans 
           <details class="menu-mobile">
             <summary><Icon name="menu" /><span class="sr">{t.nav.menu}</span></summary>
             <ul>
-              {liens.map((l) => <li><a href={l.href} aria-current={l.courant ? "page" : undefined}>{l.texte}</a></li>)}
+              {liens.map((l) => <li data-r={l.rub}><a href={l.href} aria-current={l.courant ? "page" : undefined}><Lune p={l.rub === rubrique ? .14 : 0} suit={l.rub === rubrique ? "rubrique" : undefined} />{l.texte}</a></li>)}
               {/* sur un petit écran, le choix de la langue est ici : l'en-tête garde la place du bouton principal */}
               {autres.map((l) => <li class="lang-item"><a href={chemin(page, l)} lang={l} hreflang={l}><Icon name="globe" />{site(l).langName}</a></li>)}
               <li class="theme-item"><button type="button" data-theme-toggle data-texte data-to-dark={t.nav.theme.toDark} data-to-light={t.nav.theme.toLight}>{t.nav.theme.toDark}</button></li>
@@ -131,6 +132,7 @@ const polices = face("Source Sans 3", "source-sans-3", 400) + face("Source Sans 
     </footer>
     <script>
       import "../scripts/ui.js";
+      import "../scripts/lunes.js";
     </script>
   </body>
 </html>

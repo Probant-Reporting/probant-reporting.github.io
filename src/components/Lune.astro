@@ -1,0 +1,7 @@
+---
+// Une lune décorative, plus ou moins pleine (p de 0 à 1). « suit » : ce que sa part éclairée raconte pendant la lecture
+// (src/scripts/lunes.js) : « page » (toute la page), « section » (la partie où elle est posée), « rubrique » (menu).
+import { phase } from "../lib/lunes.mjs";
+const { p = 0, suit } = Astro.props;
+---
+<svg class="lune" viewBox="0 0 100 100" aria-hidden="true" focusable="false" data-suit={suit}><circle cx="50" cy="50" r="43"/><path d={phase(50, 50, 43, p)}/></svg>

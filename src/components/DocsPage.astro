@@ -5,6 +5,8 @@
 // dépôt de l'outil, npm run sync) ; leurs titres descendent d'un niveau et leurs liens entre pages deviennent des
 // ancres (astro.config.mjs, rehypeDocs et lienDoc). Les anciennes adresses /docs/<partie>/ renvoient ici
 // (src/pages/docs/[slug].astro).
+import PageTete from "./PageTete.astro";
+import Lune from "./Lune.astro";
 import Icon from "./Icon.astro";
 import { site, chemin, fichier } from "../lib/content";
 import { pagesDe, nom, titre } from "../lib/pages";
@@ -18,21 +20,20 @@ const sources = [...new Set(docs.map((d) => d.fm.source).filter(Boolean))];
 const apercu = docs.find((d) => d.slug === "index");
 ---
 <div class="docs docs-unique docs-suivi wrap">
-  <header class="docs-titre">
-    <p class="fil"><a href={chemin("guides", lang)}>{site(lang).guidesUi.title}</a></p>
-    <h1>{titre(t.title)}</h1>
+  <PageTete titre={titre(t.title)} class="docs-titre">
+    <p class="fil" slot="avant"><a href={chemin("guides", lang)}>{site(lang).guidesUi.title}</a></p>
     {t.lead && <p class="lead">{nom(t.lead)}</p>}
     <p class="pdf-lien"><a href={fichier(`pdf/probant-it-documentation-${lang}.pdf`)} download><Icon name="download" />{site(lang).guidesUi.pdf}<span class="sr">{" "}{site(lang).guidesUi.pdfDocs}</span></a>{" "}<a href={fichier(`pdf/probant-it-sheet-${lang}.pdf`)} download><Icon name="download" />{site(lang).guidesUi.sheet}</a></p>
-  </header>
+  </PageTete>
   {/* Le même menu deux fois, jamais ensemble : replié (details) sous 960 px, déplié et fixe au-delà. Celui qui ne sert
       pas est en display:none, donc absent pour le clavier et les lecteurs d'écran. Aucun JavaScript. */}
   {["etroit", "large"].map((forme) => {
     const liste = (
       <>
-        {apercu && <ul><li><a href={`#${ancreDoc(apercu.slug)}`}>{nom(apercu.fm.title)}</a></li></ul>}
+        {apercu && <ul><li><a href={`#${ancreDoc(apercu.slug)}`}><Lune />{nom(apercu.fm.title)}</a></li></ul>}
         {groupes.map((g) => (
           <><p class="docs-groupe">{t.groups[g] || g}</p>
-          <ul>{docs.filter((x) => x.slug !== "index" && x.fm.group === g).map((x) => <li><a href={`#${ancreDoc(x.slug)}`}>{nom(x.fm.title)}</a></li>)}</ul></>
+          <ul>{docs.filter((x) => x.slug !== "index" && x.fm.group === g).map((x) => <li><a href={`#${ancreDoc(x.slug)}`}><Lune />{nom(x.fm.title)}</a></li>)}</ul></>
         ))}
         <p class="docs-groupe">{t.more}</p>
         <ul>{autres.map((x) => <li><a href={chemin(x.slug, lang)}>{nom(x.fm.title)}</a></li>)}</ul>

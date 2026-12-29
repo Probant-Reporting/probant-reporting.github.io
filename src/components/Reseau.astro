@@ -1,0 +1,67 @@
+---
+// La carte du réseau, en haut de l'accueil : quatre sites remontent vers leurs pays, puis vers le groupe. C'est l'état de
+// l'essai placé dessous (src/lib/demo.mjs, DEPART) ; ce que la personne y saisit fait bouger la carte (src/scripts/reseau.js).
+// Deux dessins, un pour grand écran, un pour téléphone ; un seul est affiché. Sans JavaScript, la carte se lit telle quelle.
+import Lune from "./Lune.astro";
+import { phase } from "../lib/lunes.mjs";
+import { site } from "../lib/content";
+import { SITES, DEPART, nombre, sommePartielle } from "../lib/demo.mjs";
+const { lang } = Astro.props;
+const t = site(lang).tool, r = t.network;
+const etats = SITES.map((s: string) => (DEPART as any)[s].elec);
+const part = (s: string) => ({ validated: 1, draft: 0.5, todo: 0 } as Record<string, number>)[s];
+const p = etats.map((e: any) => part(e.s));
+const ok = p.map((x: number) => Math.max(0, x * 2 - 1)), pays = [(ok[0] + ok[1]) / 2, (ok[2] + ok[3]) / 2], groupe = (ok[0] + ok[1] + ok[2] + ok[3]) / 4;
+const mot = (s: string) => t.status[s].toLowerCase();
+const total = nombre(sommePartielle(etats.map((e: any) => e.v)), lang), valides = ok.filter((x: number) => x === 1).length;
+const parent = [0, 0, 1, 1], NOMS = r.sites, PAYS = [t.orgs.fr, t.orgs.es];
+// grand écran
+const y = [34, 104, 174, 244], Y = [69, 209];
+const large = {
+  forme: "large", vb: "92 0 1176 284", r: [17, 23, 56], g: [980, 139], compte: r.count,
+  sites: y.map((v) => ({ x: 300, y: v, tx: 92, ty: v - 1, c: [82, v - 27, 244, 56] })),
+  pays: Y.map((v, i) => ({ x: 690, y: v, ty: i ? v + 54 : v - 36 })),
+  textes: [[1060, 117], [1060, 197], [1060, 227]], ancres: ["start", "start"],
+  ls: y.map((v, i) => `M300 ${v}H470Q500 ${v} 500 ${(v + Y[parent[i]]) / 2}Q500 ${Y[parent[i]]} 530 ${Y[parent[i]]}H690`),
+  lp: Y.map((v) => `M690 ${v}H800Q835 ${v} 835 ${(v + 139) / 2}Q835 139 870 139H980`),
+};
+// téléphone et tablette
+const y2 = [50, 150, 270, 370], Y2 = [100, 320];
+const etroit = {
+  forme: "etroit", vb: "0 0 640 430", r: [18, 24, 54], g: [520, 210], compte: r.countShort,
+  sites: y2.map((v) => ({ x: 176, y: v, tx: 0, ty: v - 3, c: [-8, v - 33, 216, 68] })),
+  pays: Y2.map((v) => ({ x: 330, y: v, ty: v - 40 })),
+  textes: [[520, 138], [640, 316], [640, 352]], ancres: ["middle", "end"],
+  ls: y2.map((v, i) => `M176 ${v}H232Q250 ${v} 250 ${(v + Y2[parent[i]]) / 2}Q250 ${Y2[parent[i]]} 268 ${Y2[parent[i]]}H330`),
+  lp: Y2.map((v) => `M330 ${v}H396Q414 ${v} 414 ${(v + 210) / 2}Q414 210 432 210H520`),
+};
+const legende = [["todo", 0], ["draft", 0.5], ["validated", 1]] as const;
+---
+<div class="reseau" data-reseau data-textes={JSON.stringify({ noms: NOMS, statuts: { todo: mot("todo"), draft: mot("draft"), validated: mot("validated") } })}>
+  {[large, etroit].map((g) => (
+    <svg class={`reseau-carte reseau-${g.forme}`} viewBox={g.vb} role="group" aria-label={r.label} data-compte={g.compte}>
+      {g.ls.map((d, i) => <path class:list={["ligne-site", { vide: etats[i].v == null }]} d={d} />)}
+      {g.lp.map((d) => <path class="ligne-pays" d={d} />)}
+      <g class="n-groupe">
+        <circle class="fond" cx={g.g[0]} cy={g.g[1]} r={g.r[2]} /><path class="plein" data-l={`${g.g},${g.r[2]}`} d={phase(g.g[0], g.g[1], g.r[2], groupe)} />
+        <text class="nom" x={g.textes[0][0]} y={g.textes[0][1]} text-anchor={g.ancres[0]}>{t.levels.group}</text>
+        <text class="total" x={g.textes[1][0]} y={g.textes[1][1]} text-anchor={g.ancres[1]}>{total}</text>
+        <text class="detail" x={g.textes[2][0]} y={g.textes[2][1]} text-anchor={g.ancres[1]}>{g.compte.replace("{n}", valides)}</text>
+      </g>
+      {g.pays.map((s, i) => (
+        <g class="n-pays"><circle class="fond" cx={s.x} cy={s.y} r={g.r[1]} /><path class="plein" data-l={`${s.x},${s.y},${g.r[1]}`} d={phase(s.x, s.y, g.r[1], pays[i])} /><text class="nom" x={s.x} y={s.ty} text-anchor="middle">{PAYS[i]}</text></g>
+      ))}
+      {g.sites.map((s, i) => (
+        <g class="n-site" data-site-carte={i}>
+          <rect x={s.c[0]} y={s.c[1]} width={s.c[2]} height={s.c[3]} rx="8" fill="transparent" />
+          <circle class="fond" cx={s.x} cy={s.y} r={g.r[0]} /><path class="plein" data-l={`${s.x},${s.y},${g.r[0]}`} d={phase(s.x, s.y, g.r[0], p[i])} />
+          <text class="nom" x={s.tx} y={s.ty}>{NOMS[i]}</text>{" "}<text class="detail valeur-site" x={s.tx} y={s.ty + (g.forme === "large" ? 23 : 25)}>{etats[i].v == null ? mot("todo") : nombre(etats[i].v, lang)}</text>
+        </g>
+      ))}
+    </svg>
+  ))}
+  <p class="reseau-legende">{legende.map(([s, x]) => <span><Lune p={x} />{mot(s)}</span>)}</p>
+</div>
+<script>
+  import "../scripts/reseau.js";
+</script>

@@ -5,6 +5,7 @@
 // légendes sont incrustées dans l'image, et la même suite d'étapes est portée par la page, lue par aria-describedby :
 // elle ne s'affiche pas (décision de Florent du 24/11, le bloc dépliant alourdissait la page).
 // Rien ne démarre tout seul : un film ne part qu'au clic. Le grand bouton de lecture est posé par le script.
+import PageTete from "./PageTete.astro";
 import Icon from "./Icon.astro";
 import { fichier, donnees } from "../lib/content";
 import { nom } from "../lib/pages";
@@ -13,7 +14,7 @@ const v = donnees(lang, "videos");
 const duree = (n: number) => v.durationLabel.replace("{n}", String(n));
 ---
 <div class="page large films"><div class="wrap">
-  <h1>{nom(v.title)}</h1>
+  <PageTete titre={nom(v.title)} />
 
   {v.clips.map((c: any) => (
     <section class="film" id={c.slug} aria-labelledby={`${c.slug}-t`} data-lecture={nom(v.play)}>
