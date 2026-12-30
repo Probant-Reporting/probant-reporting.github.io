@@ -1,6 +1,7 @@
 ---
-// Les films de l'outil (src/content/<langue>/_videos.json). Un film = une section avec son ancre (/videos/#audit).
-// Les fichiers sont dans public/videos/ ; ils se refont avec qa/video-shots.mjs.
+// Les films de l'outil (src/content/<langue>/_videos.json) : la bande-annonce, puis sept films. Un film = une chemise de
+// sa couleur (la même que dans l'image), avec son ancre (/videos/#audit). Une série par langue : public/videos/ pour
+// l'anglais, public/videos/fr/ pour le français ; elles se refont avec qa/films/films.mjs.
 // Un film est muet : son texte doit donc exister ailleurs que dans l'image (WCAG 1.2.1, contenu vidéo seul). Les
 // légendes sont incrustées dans l'image, et la même suite d'étapes est portée par la page, lue par aria-describedby :
 // elle ne s'affiche pas (décision de Florent du 24/11, le bloc dépliant alourdissait la page).
@@ -12,30 +13,38 @@ import { nom } from "../lib/pages";
 const { lang } = Astro.props;
 const v = donnees(lang, "videos");
 const duree = (n: number) => v.durationLabel.replace("{n}", String(n));
+const dossier = lang === "en" ? "videos/" : `videos/${lang}/`;
 ---
 <div class="page large films"><div class="wrap">
-  <PageTete titre={nom(v.title)} />
+  <PageTete titre={nom(v.title)}><p class="lead">{nom(v.intro)}</p></PageTete>
 
-  {v.clips.map((c: any) => (
-    <section class="film" id={c.slug} aria-labelledby={`${c.slug}-t`} data-lecture={nom(v.play)}>
-      <h2 id={`${c.slug}-t`}>{nom(c.title)}</h2>
-      <p class="film-duree"><Icon name="clock" />{duree(c.seconds)}</p>
+  {v.clips.map((c: any) => {
+    const large = c.slug === "trailer";
+    return (
+    <section class:list={["film", { "film-large": large }]} id={c.slug} data-couleur={c.colour} aria-labelledby={`${c.slug}-t`} data-lecture={nom(v.play)}>
+      <p class="film-onglet">{nom(c.label)}</p>
+      <div class="film-texte">
+        <h2 id={`${c.slug}-t`}>{nom(c.title)}</h2>
+        <p>{nom(c.text)}</p>
+        <p class="film-duree"><Icon name="clock" />{duree(c.seconds)}</p>
+      </div>
       <div class="film-cadre">
         <video class="film-video" controls playsinline preload="none"
-               poster={fichier(`videos/${c.slug}.webp`)}
-               width="1280" height="940"
+               poster={fichier(`${dossier}${c.slug}.webp`)}
+               width={large ? 1920 : 1440} height="1080"
                aria-labelledby={`${c.slug}-t`} aria-describedby={`${c.slug}-etapes`}>
-          <source src={fichier(`videos/${c.slug}.mp4`)} type="video/mp4" />
+          <source src={fichier(`${dossier}${c.slug}.mp4`)} type="video/mp4" />
         </video>
       </div>
       {/* la suite des étapes, pour qui ne voit pas le film : présente dans la page, jamais affichée */}
       <div class="sr" id={`${c.slug}-etapes`}>
         <p>{nom(v.stepsLabel)}</p>
-        <ol>{c.steps.map((s: string) => <li>{s}</li>)}</ol>
+        <ol>{c.steps.map((s: string) => <li>{nom(s)}</li>)}</ol>
       </div>
-      <p class="film-plein" data-variante>{nom(v.fullscreenHint)}</p>
     </section>
-  ))}
+    );
+  })}
+  <p class="film-plein" data-variante>{nom(v.fullscreenHint)}</p>
 </div></div>
 
 <script>

@@ -1,96 +1,161 @@
 {
   "meta": {
     "title": "{name} in videos – see the tool at work",
-    "description": "Seven short films recorded straight from {name}, with the demo company: data entry, consistency checks, consolidation, charts, Excel, templates and the audit."
+    "description": "One minute to see all of {name}, then seven short films recorded in the real tool: data entry, consistency, consolidation, charts, Excel, templates and the audit."
   },
   "title": "See {name} at work",
+  "intro": "Recorded in the real tool, with a made-up company. The films have captions and no sound.",
   "durationLabel": "{n} seconds",
   "stepsLabel": "What happens in this film",
   "clips": [
     {
-      "slug": "data-entry",
-      "title": "Enter a value, attach the evidence, validate",
-      "seconds": 44,
+      "slug": "trailer",
+      "colour": "beurre",
+      "label": "Trailer",
+      "title": "All of {name} in one minute",
+      "text": "From the group total down to the invoice behind it: data entry, checks, totals, charts, the audit, then how it installs.",
+      "seconds": 61,
       "steps": [
-        "A contributor signs in. They see only what is assigned to them.",
-        "The bar at the top shows what is validated, drafted, still to fill in.",
-        "They search for the indicator they have to fill in.",
-        "One click opens it: the definition, the unit, last year’s figure.",
-        "They enter this year’s figure, taken from the invoice.",
-        "They attach the invoice. The evidence stays with the figure.",
-        "They validate.",
-        "The figure is counted, with its evidence attached to it."
+        "Where does this number come from? Group electricity, 2025: 17,931,273 kWh.",
+        "Usually, the answer is in there somewhere.",
+        "{name}. A free, open source tool to collect your KPIs and prepare your audits.",
+        "Each site enters its figures.",
+        "One zero too many? The tool blocks it.",
+        "The invoice stays with the figure.",
+        "The sites fill in, the totals follow.",
+        "The charts are ready.",
+        "The auditor checks on their own, read-only.",
+        "That’s where it comes from.",
+        "Start from a template, or from your own KPIs. VS (formerly VSME): The European voluntary standard, in two modules. Revised ESRS: Eleven templates, one per standard. Pay transparency: The data for the gender pay gap. Your framework: HR, purchasing, quality: any KPI you have to collect and justify. Built in the tool, or imported from Excel.",
+        "On your own server, with one command. Signed Docker image, Company sign-in (OpenID Connect), Automatic backups, Excel import and export, Seven languages, five roles, AI assistants through MCP, if you allow it, Open source, AGPL licence.",
+        "€0. No subscription, no paid version."
+      ]
+    },
+    {
+      "slug": "data-entry",
+      "colour": "ciel",
+      "label": "Data entry",
+      "title": "“Can you send me the electricity invoice again?”",
+      "text": "The site enters its figure, sees the gap with last year and attaches the invoice. Head office doesn’t have to ask again.",
+      "seconds": 33,
+      "steps": [
+        "Head office, to the Roanne plant: “Can you send me the electricity invoice again?”",
+        "Each site sees what it still has to fill in.",
+        "A few letters are enough to find the right KPI.",
+        "Last year’s figure is right next to the field.",
+        "They type this year’s. The gap shows straight away.",
+        "The invoice goes with the figure, not in an email.",
+        "One click to validate, and the next KPI opens.",
+        "Validated, with its evidence. Nobody has to ask again.",
+        "Entered once, with its evidence."
       ]
     },
     {
       "slug": "consistency",
-      "title": "Unusual values show up before the audit",
-      "seconds": 31,
+      "colour": "saumon",
+      "label": "Consistency",
+      "title": "“Is it 2.6 or 26 million kWh?”",
+      "text": "One zero too many: the tool blocks it on the spot. When the gap is real, the site explains it once, and the explanation stays.",
+      "seconds": 32,
       "steps": [
-        "The tool compares every value with last year, and with your own rules.",
-        "Anything worth a look lands in one list.",
-        "One click: the alert says what the problem is, in one sentence.",
-        "The person who entered it explains why — or corrects the figure.",
-        "The explanation stays with the value, for the auditor."
+        "Head office, to the Roanne plant: “Is it 2.6 or 26 million kWh?”",
+        "One zero too many. It happens to everyone.",
+        "The tool compares with last year, and blocks it.",
+        "They fix it, and the alert goes away.",
+        "But sometimes the gap is real. Here, 36% more water.",
+        "So they explain it, once.",
+        "The administrator reads it and accepts.",
+        "The odd figures are sorted out before the audit."
       ]
     },
     {
       "slug": "consolidation",
-      "title": "Totals climb every level of your organisation",
-      "seconds": 20,
+      "colour": "beurre",
+      "label": "Consolidation",
+      "title": "“Where does this total come from?”",
+      "text": "Open the group total, go down to the country, the company, then the site. At the end there’s the figure, and its document.",
+      "seconds": 28,
       "steps": [
-        "Each figure is entered once, by the site that knows it.",
-        "Consolidation adds them up along your own levels.",
-        "Open a total to see where it comes from.",
-        "Site by site — and what is still missing."
+        "The CFO, in a meeting: “Where does this total come from?”",
+        "17,931,273 kWh, for the whole group.",
+        "Click the total, and it opens up.",
+        "Country, then company, then site.",
+        "And there it is: the figure the site entered.",
+        "With the document it was taken from.",
+        "It works the other way too: the sites fill in, the totals follow.",
+        "From the total to the invoice, in a few clicks."
       ]
     },
     {
       "slug": "visualisation",
-      "title": "Charts you put together yourself, without asking IT",
-      "seconds": 21,
+      "colour": "pistache",
+      "label": "Visualisation",
+      "title": "“Can I have the energy chart for this afternoon?”",
+      "text": "An empty page, two KPIs, a chart type for each. Save the view: it follows the figures from then on.",
+      "seconds": 25,
       "steps": [
-        "A view is a page of charts you put together yourself.",
-        "Totals, trends, completion — on the organisations you choose.",
-        "Narrow it down to one country, one plant, one year.",
-        "Everyone keeps their own views. Nothing to ask IT for."
+        "The CEO, at 11:40: “Can I have the energy chart for this afternoon?”",
+        "Start from an empty page.",
+        "Pick a KPI. It’s already calculated.",
+        "One click, and it compares the countries.",
+        "Add another one, as a donut this time.",
+        "Name the view and save it. It follows the figures.",
+        "Ready for this afternoon.",
+        "Your charts, without asking anyone."
       ]
     },
     {
       "slug": "import-export",
-      "title": "Fill it in Excel, import it back",
-      "seconds": 40,
+      "colour": "ciel",
+      "label": "Import / Export",
+      "title": "“I’d rather do it in Excel.”",
+      "text": "The file already has the KPIs, the units and last year’s figures. When it comes back, the tool checks every line before it saves anything.",
+      "seconds": 32,
       "steps": [
-        "Not everyone works in the tool. Some people work in Excel.",
-        "Download the file to fill in: your KPIs, your organisations, last year’s figures.",
-        "It comes back filled in. You hand it to the tool.",
-        "Nothing is written yet: the tool checks every line first.",
-        "You see what will be created, changed or rejected.",
-        "Then you import. The values land as drafts, ready to validate."
+        "The Roanne plant, to head office: “I’d rather do it in Excel.”",
+        "Fine. Download the file to fill in.",
+        "The KPIs, the units and last year’s figures are already in it.",
+        "Then the tool checks every line before it saves anything.",
+        "“see invoice” is not a number. It says so.",
+        "You fix the cell right there.",
+        "Then import. The values arrive as drafts.",
+        "Excel for those who like it, the checks for everyone."
       ]
     },
     {
       "slug": "templates",
-      "title": "Install a whole framework from the library",
-      "seconds": 48,
+      "colour": "lilas",
+      "label": "Library templates",
+      "title": "“Which KPIs do we have to collect, exactly?”",
+      "text": "Fourteen templates come with the tool, from the VS to the revised ESRS. Pick one, keep what you need, change the rest.",
+      "seconds": 28,
       "steps": [
-        "The library comes with the tool.",
-        "The Voluntary Standard, pay transparency, and the eleven revised ESRS.",
-        "Look at a template before you install it.",
-        "Its KPIs, their units, their formulas: all written out.",
-        "Install it. It becomes your framework: change whatever you like."
+        "The HR team, in January: “Which KPIs do we have to collect, exactly?”",
+        "The library comes with 14 templates.",
+        "VS (formerly VSME), the revised ESRS, pay transparency.",
+        "Keep the KPIs you need, untick the others.",
+        "Definitions, units and formulas are already written.",
+        "Install it.",
+        "It’s yours now: rename, add or remove what you like.",
+        "Start from a template, or from your own KPIs."
       ]
     },
     {
       "slug": "audit",
-      "title": "The auditor reads everything, changes nothing",
-      "seconds": 31,
+      "colour": "saumon",
+      "label": "Audit",
+      "title": "“Who entered this figure, and where is the proof?”",
+      "text": "The auditor has a read-only account. They see who validated, when, with which document, and take the audit file away in Excel.",
+      "seconds": 23,
       "steps": [
-        "The auditor signs in with a read-only account.",
-        "They open any value they want to check.",
-        "Who entered it, who validated it, and when.",
-        "The evidence is attached to the figure itself.",
-        "And the history keeps every change, with its author."
+        "The auditor, in the first hour: “Who entered this figure, and where is the proof?”",
+        "The auditor has their own account. They can’t change anything.",
+        "They pick a figure.",
+        "Who validated it, and when.",
+        "The proof is attached to the figure.",
+        "The history keeps every change, with its author.",
+        "And everything leaves in one Excel file.",
+        "The answer is already in the tool."
       ]
     }
   ],

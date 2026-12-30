@@ -703,22 +703,35 @@ p, li { text-wrap: pretty; }
 .guides-cartes span { color: var(--ink-soft); font-size: 1rem; line-height: 1.45; }
 
 /* ------------------------------------------------------------------ les films de l'outil (page « Videos ») */
-.film { margin-top: clamp(48px, 7vw, 88px); padding-top: 28px; border-top: 1px solid var(--line-strong); scroll-margin-top: 84px; }
-.films .film:first-of-type { margin-top: clamp(24px, 3vw, 40px); }
-.film > h2 { margin-top: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; max-width: 26ch; }
-.film-duree { display: flex; align-items: center; gap: 8px; min-height: 24px; margin-top: 10px; font-size: .95rem; color: var(--ink-soft); }
+.films .film { position: relative; margin-top: clamp(84px, 9vw, 120px); padding: clamp(18px, 2.4vw, 32px); border-radius: 0 20px 20px 20px; background: var(--c); scroll-margin-top: 150px; --focus-gap: var(--c); }
+.film-onglet { position: absolute; left: 0; bottom: calc(100% - 1px); padding: 11px 24px 9px; border-radius: 14px 14px 0 0; background: var(--v); color: var(--sur-vif); font-weight: 700; line-height: 1.2; }
+.film h2 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.35rem); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.film-texte > p { margin-top: 14px; max-width: 34rem; text-wrap: pretty; }
+.film-duree { display: flex; align-items: center; gap: 8px; min-height: 24px; margin-top: 14px; font-size: .95rem; }
 .film-duree svg { width: 17px; height: 17px; flex: none; }
 /* la vidéo garde ses proportions (écran 1280 × 800 + bandeau de légendes 140) et ne déborde jamais */
-.film-cadre { position: relative; margin-top: 20px; }
-.film-video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 940; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper-2); }
 /* le grand bouton de lecture, posé sur l'image d'attente : il laisse les commandes du navigateur accessibles en bas */
-.film-lecture { position: absolute; inset: 0 0 54px 0; display: grid; place-items: center; width: 100%; border: 0; border-radius: 10px; background: none; cursor: pointer; color: var(--ink); }
+.film-cadre { position: relative; margin-top: 20px; }
+.film-video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--v); }
+.film-large .film-video { aspect-ratio: 16 / 9; }
+@media (min-width: 1000px) {
+  .film:not(.film-large) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.95fr); gap: clamp(28px, 3vw, 48px); align-items: center; }
+  .film:not(.film-large) .film-cadre { margin: 0; }
+  .film-large .film-texte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px clamp(28px, 4vw, 64px); align-items: end; }
+  .film-large .film-texte h2 { grid-row: span 2; font-size: clamp(2.2rem, 3.6vw, 3.2rem); align-self: center; }
+  .film-large .film-texte > p { margin: 0; }
+}
+/* sur la bande-annonce, le bouton se pose sur la ligne du groupe : il ne cache pas le chiffre */
+.film-large .film-lecture-rond { position: absolute; left: 86%; top: 70.4%; margin: -52px 0 0 -52px; background: var(--sur-vif); color: var(--beurre-vif); }
+@media (max-width: 760px) { .film-large .film-lecture-rond { margin: -37px 0 0 -37px; } }
+.film-plein { display: none; }
+@media (max-width: 760px) { .film-plein { display: block; margin-top: 28px; color: var(--ink-soft); } }
+@media (max-width: 600px) { .films .film { margin-inline: calc(-.6 * var(--gutter)); padding: 18px 14px 14px; } .film-onglet { padding-inline: 18px; } }
+.film-lecture { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; border-radius: 10px; background: none; cursor: pointer; color: var(--ink); }
 .film-lecture-rond { display: grid; place-items: center; width: 104px; height: 104px; padding-left: 7px; border-radius: 50%; background: color-mix(in srgb, var(--card) 94%, transparent); box-shadow: 0 6px 22px rgba(16, 20, 24, .38), 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); transition: transform .12s ease; }
 .film-lecture:hover .film-lecture-rond { transform: scale(1.06); }
 .film-lecture:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 @media (max-width: 760px) { .film-lecture-rond { width: 74px; height: 74px; } .film-lecture-rond svg { width: 30px; height: 34px; } }
-.film-plein { display: none; }
-@media (max-width: 760px) { .film-plein { display: block; margin-top: 10px; color: var(--ink-soft); font-size: .95rem; } }
 
 /* Repasse de lecture (25/11/2026) : intertitres détachés du texte qui précède, deux niveaux distincts, colonne des
    termes d'un tableau en semi-gras, réglages de la documentation sur une seule ligne, longues listes aérées. */

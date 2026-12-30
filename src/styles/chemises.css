@@ -164,7 +164,13 @@ body { --c: var(--beurre); --v: var(--beurre-vif); }
 .guides-cartes a, .visite-roles a { transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
 .guides-cartes a:hover, .visite-roles a:hover { transform: translateY(-3px); }
 .tool.bibliotheque-modeles .description-modele { color: var(--ink-soft); }
-.page .film, .page .visite-role { padding-top: 28px; } .page .film:first-of-type { padding-top: 0; border: 0; }
+.page .visite-role { padding-top: 28px; }
+/* un film : une chemise de sa couleur, la même que dans l'image */
+.film[data-couleur=beurre] { --c: var(--beurre); --v: var(--beurre-vif); }
+.film[data-couleur=ciel] { --c: var(--ciel); --v: var(--ciel-vif); }
+.film[data-couleur=saumon] { --c: var(--saumon); --v: var(--saumon-vif); }
+.film[data-couleur=lilas] { --c: var(--lilas); --v: var(--lilas-vif); }
+.film[data-couleur=pistache] { --c: var(--pistache); --v: var(--pistache-vif); }
 .film-lecture-rond { background: var(--beurre-vif); color: var(--sur-vif); }
 
 /* ── pied de page : la suite de la dernière chemise, à l'encre ── */

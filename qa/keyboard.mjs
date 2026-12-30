@@ -87,21 +87,24 @@ for (const [lang, L] of Object.entries(LANGUES)) {
   await p.goto(base + L.accueil + "videos/");
   const films = await p.locator("video").evaluateAll((vs) => vs.map((v) => ({
     auto: v.hasAttribute("autoplay") || v.hasAttribute("loop"),
-    controles: v.hasAttribute("controls"),
     attente: (v.getAttribute("poster") || "").endsWith(".webp"),
     nomme: !!document.getElementById(v.getAttribute("aria-labelledby") || "")?.textContent.trim(),
     source: (v.querySelector("source")?.getAttribute("src") || "").endsWith(".mp4"),
   })));
-  ok(films.length === 7 && films.every((f) => !f.auto && f.controles && f.attente && f.nomme && f.source),
-    "videos: seven films, none starts on its own, each has controls, a poster and a name");
+  ok(films.length === 8 && films.every((f) => !f.auto && f.attente && f.nomme && f.source),
+    "videos: the trailer and seven films, none starts on its own, each has a poster and a name");
   const etapes = await p.locator("video").evaluateAll((vs) => vs.map((v) => {
     const d = document.getElementById(v.getAttribute("aria-describedby") || "");
     return { lie: !!d, pas: d ? d.querySelectorAll("li").length : 0, cache: d ? getComputedStyle(d).position === "absolute" : false };
   }));
-  ok(etapes.length === 7 && etapes.every((e) => e.lie && e.pas >= 4 && e.cache) && etapes.reduce((n, e) => n + e.pas, 0) >= 30,
+  ok(etapes.length === 8 && etapes.every((e) => e.lie && e.pas >= 4 && e.cache) && etapes.reduce((n, e) => n + e.pas, 0) >= 30,
     "videos: a silent film carries its steps in the page, tied to it and never shown");
   const lecture = await p.locator(".film-lecture").evaluateAll((bs) => bs.map((x) => ({ bouton: x.tagName === "BUTTON", nomme: (x.getAttribute("aria-label") || "").length > 2, large: x.getBoundingClientRect().width > 300 })));
-  ok(lecture.length === 7 && lecture.every((x) => x.bouton && x.nomme && x.large), "videos: a large play button covers the poster, not just the browser's own one");
+  // au clavier : le bouton lance le film, les commandes du navigateur reviennent, le film garde le focus
+  await p.locator(".film-lecture").first().press("Enter");
+  await p.waitForFunction(() => document.querySelector("video").controls, null, { timeout: 5000 }).catch(() => {});
+  ok(await p.evaluate(() => { const v = document.querySelector("video"); return v.controls && document.activeElement === v && document.querySelectorAll(".film-lecture").length === 7; }), "videos: Enter on the play button starts the film, gives the browser's controls back and keeps the focus on it");
+  ok(lecture.length === 8 && lecture.every((x) => x.bouton && x.nomme && x.large), "videos: a large play button covers the poster, not just the browser's own one");
   await p.close();
 
   // avec « réduire les animations » : l'image fixe seule, rien d'autre n'est chargé, et le bouton propose la lecture

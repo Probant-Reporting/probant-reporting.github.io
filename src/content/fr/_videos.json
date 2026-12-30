@@ -1,96 +1,161 @@
 {
   "meta": {
     "title": "{name} en vidéo – voir l’outil en fonctionnement",
-    "description": "Sept courts films enregistrés directement dans {name}, avec l’entreprise de démonstration : saisie, contrôles de cohérence, consolidation, graphiques, Excel, modèles, audit."
+    "description": "Une minute pour voir tout {name}, puis sept courts films tournés dans le vrai outil : saisie, cohérence, consolidation, graphiques, Excel, modèles et audit."
   },
   "title": "Voir {name} en fonctionnement",
+  "intro": "Tournés dans le vrai outil, avec une entreprise inventée. Les films sont sous-titrés et sans son.",
   "durationLabel": "{n} secondes",
   "stepsLabel": "Ce qui se passe dans ce film",
   "clips": [
     {
-      "slug": "data-entry",
-      "title": "Saisir une valeur, joindre la preuve, valider",
-      "seconds": 44,
+      "slug": "trailer",
+      "colour": "beurre",
+      "label": "Bande-annonce",
+      "title": "Tout {name} en une minute",
+      "text": "Du total du groupe jusqu’à la facture : la saisie, les contrôles, les totaux, les graphiques, l’audit, puis l’installation.",
+      "seconds": 61,
       "steps": [
-        "Un contributeur se connecte. Il ne voit que ce qui lui est attribué.",
-        "La barre du haut dit ce qui est validé, en brouillon, encore à remplir.",
-        "Il cherche l’indicateur qu’il doit remplir.",
-        "Un clic l’ouvre : la définition, l’unité, le chiffre de l’an dernier.",
-        "Il saisit le chiffre de l’année, relevé sur la facture.",
-        "Il joint la facture. La preuve reste attachée au chiffre.",
-        "Il valide.",
-        "Le chiffre est compté, sa preuve accrochée."
+        "Il vient d’où, ce chiffre ? Électricité du groupe, 2025 : 17 931 273 kWh.",
+        "D’habitude, la réponse est quelque part là-dedans.",
+        "{name}. Un outil libre et gratuit pour collecter vos KPI et préparer vos audits.",
+        "Chaque site saisit ses chiffres.",
+        "Un zéro de trop ? L’outil le bloque.",
+        "La facture reste avec le chiffre.",
+        "Les sites saisissent, les totaux suivent.",
+        "Les graphiques sont déjà prêts.",
+        "L’auditeur vérifie seul, en lecture seule.",
+        "C’est de là qu’il vient.",
+        "Partez d’un modèle, ou de vos propres KPI. VS (ex-VSME) : La norme européenne volontaire, en deux modules. ESRS révisées : Onze modèles, un par norme. Transparence salariale : Les données des écarts femmes-hommes. Votre référentiel : RH, achats, qualité : tout KPI à collecter et à justifier. Composé dans l’outil, ou importé depuis Excel.",
+        "Sur votre serveur, en une commande. Image Docker signée, Compte d’entreprise (OpenID Connect), Sauvegardes automatiques, Import et export Excel, Sept langues, cinq rôles, Assistants IA par MCP, si vous l’activez, Code ouvert, licence AGPL.",
+        "0 €. Pas d’abonnement, pas de version payante."
+      ]
+    },
+    {
+      "slug": "data-entry",
+      "colour": "ciel",
+      "label": "Saisie",
+      "title": "« Tu peux me renvoyer la facture d’électricité ? »",
+      "text": "Le site saisit son chiffre, voit l’écart avec l’an dernier et joint la facture. Le siège n’a plus à redemander.",
+      "seconds": 33,
+      "steps": [
+        "Le siège, à l’usine de Roanne : « Tu peux me renvoyer la facture d’électricité ? »",
+        "Chaque site voit ce qu’il lui reste à remplir.",
+        "Quelques lettres suffisent pour trouver le bon KPI.",
+        "Le chiffre de l’an dernier est juste à côté.",
+        "Il tape celui de l’année. L’écart s’affiche aussitôt.",
+        "La facture suit le chiffre, plus dans un e-mail.",
+        "Un clic pour valider, et le KPI suivant s’ouvre.",
+        "Validé, avec sa preuve. Plus personne n’a à redemander.",
+        "Saisi une fois, avec sa preuve."
       ]
     },
     {
       "slug": "consistency",
-      "title": "Les valeurs inhabituelles se signalent avant l’audit",
-      "seconds": 31,
+      "colour": "saumon",
+      "label": "Cohérence",
+      "title": "« C’est 2,6 ou 26 millions de kWh ? »",
+      "text": "Un zéro de trop : l’outil bloque tout de suite. Quand l’écart est réel, le site l’explique une fois, et l’explication reste.",
+      "seconds": 32,
       "steps": [
-        "L’outil compare chaque valeur à l’an dernier, et à vos propres règles.",
-        "Tout ce qui mérite un regard arrive dans une seule liste.",
-        "Un clic : l’alerte dit le problème en une phrase.",
-        "Celui qui a saisi explique pourquoi — ou corrige le chiffre.",
-        "L’explication reste avec la valeur, pour l’auditeur."
+        "Le siège, à l’usine de Roanne : « C’est 2,6 ou 26 millions de kWh ? »",
+        "Un zéro de trop. Ça arrive à tout le monde.",
+        "L’outil compare avec l’an dernier, et bloque.",
+        "On corrige, et l’alerte disparaît.",
+        "Mais parfois l’écart est réel. Ici, 36 % d’eau en plus.",
+        "Alors on l’explique, une seule fois.",
+        "L’administrateur lit l’explication et l’accepte.",
+        "Les chiffres bizarres sont réglés avant l’audit."
       ]
     },
     {
       "slug": "consolidation",
-      "title": "Les totaux remontent tous les niveaux de l’organisation",
-      "seconds": 20,
+      "colour": "beurre",
+      "label": "Consolidation",
+      "title": "« Il vient d’où, ce total ? »",
+      "text": "On ouvre le total du groupe, puis le pays, la société et le site. Au bout, il y a le chiffre et son document.",
+      "seconds": 28,
       "steps": [
-        "Chaque chiffre est saisi une fois, par le site qui le connaît.",
-        "La consolidation les additionne le long de vos propres niveaux.",
-        "Ouvrez un total pour voir d’où il vient.",
-        "Site par site — et ce qui manque encore."
+        "La direction financière, en réunion : « Il vient d’où, ce total ? »",
+        "17 931 273 kWh, pour tout le groupe.",
+        "On clique sur le total, et il s’ouvre.",
+        "Le pays, puis la société, puis le site.",
+        "Et voilà : le chiffre saisi par le site.",
+        "Avec le document d’où il vient.",
+        "Ça marche dans l’autre sens : les sites saisissent, les totaux suivent.",
+        "Du total à la facture, en quelques clics."
       ]
     },
     {
       "slug": "visualisation",
-      "title": "Des graphiques que vous composez sans passer par l’IT",
-      "seconds": 21,
+      "colour": "pistache",
+      "label": "Visualisation",
+      "title": "« Je peux avoir le graphique énergie pour cet après-midi ? »",
+      "text": "Une page vide, deux KPI, un type de graphique pour chacun. On enregistre la vue, et elle suit les chiffres.",
+      "seconds": 25,
       "steps": [
-        "Une vue est une page de graphiques que vous composez vous-même.",
-        "Totaux, tendances, remplissage — sur les organisations de votre choix.",
-        "Réduisez à un pays, une usine, une année.",
-        "Chacun garde ses vues. Rien à demander à l’IT."
+        "La direction, à 11 h 40 : « Je peux avoir le graphique énergie pour cet après-midi ? »",
+        "On part d’une page vide.",
+        "On choisit un KPI. Il est déjà calculé.",
+        "Un clic, et il compare les pays.",
+        "On en ajoute un autre, en anneau cette fois.",
+        "On nomme la vue, on enregistre. Elle suit les chiffres.",
+        "C’est prêt pour cet après-midi.",
+        "Vos graphiques, sans rien demander à personne."
       ]
     },
     {
       "slug": "import-export",
-      "title": "Remplir dans Excel, réimporter le fichier",
-      "seconds": 40,
+      "colour": "ciel",
+      "label": "Import / Export",
+      "title": "« Je préfère le faire dans Excel. »",
+      "text": "Le fichier contient déjà les KPI, les unités et les chiffres de l’an dernier. Au retour, l’outil vérifie chaque ligne avant d’enregistrer.",
+      "seconds": 32,
       "steps": [
-        "Tout le monde ne travaille pas dans l’outil. Certains travaillent dans Excel.",
-        "Téléchargez le fichier à remplir : vos KPI, vos organisations, les chiffres de l’an dernier.",
-        "Il revient rempli. Vous le donnez à l’outil.",
-        "Rien n’est encore écrit : l’outil contrôle d’abord chaque ligne.",
-        "Vous voyez ce qui sera créé, modifié ou refusé.",
-        "Puis vous importez. Les valeurs arrivent en brouillon, prêtes à valider."
+        "L’usine de Roanne, au siège : « Je préfère le faire dans Excel. »",
+        "Pas de souci. Le fichier à remplir se télécharge.",
+        "Les KPI, les unités et les chiffres de l’an dernier y sont déjà.",
+        "Puis l’outil vérifie chaque ligne avant d’enregistrer.",
+        "« voir facture » n’est pas un nombre. Il le dit.",
+        "On corrige la cellule sur place.",
+        "Puis on importe. Les valeurs arrivent en brouillon.",
+        "Excel pour ceux qui préfèrent, les contrôles pour tous."
       ]
     },
     {
       "slug": "templates",
-      "title": "Installer un référentiel entier depuis la bibliothèque",
-      "seconds": 48,
+      "colour": "lilas",
+      "label": "Bibliothèque de modèles",
+      "title": "« On doit collecter quels KPI, au juste ? »",
+      "text": "Quatorze modèles sont fournis, de la VS aux ESRS révisées. Vous en choisissez un, vous gardez l’utile, vous changez le reste.",
+      "seconds": 28,
       "steps": [
-        "La bibliothèque est fournie avec l’outil.",
-        "La norme volontaire, la transparence des rémunérations, les onze ESRS révisées.",
-        "Regardez un modèle avant de l’installer.",
-        "Ses KPI, leurs unités, leurs formules : tout est écrit.",
-        "Installez-le. Il devient votre référentiel : changez ce que vous voulez."
+        "L’équipe RH, en janvier : « On doit collecter quels KPI, au juste ? »",
+        "La bibliothèque contient 14 modèles.",
+        "VS (ex-VSME), ESRS révisées, transparence des rémunérations.",
+        "On garde les KPI utiles, on décoche les autres.",
+        "Définitions, unités et formules sont déjà écrites.",
+        "On installe.",
+        "Il est à vous : on renomme, on ajoute, on retire.",
+        "Partez d’un modèle, ou de vos propres KPI."
       ]
     },
     {
       "slug": "audit",
-      "title": "L’auditeur lit tout, ne change rien",
-      "seconds": 31,
+      "colour": "saumon",
+      "label": "Audit",
+      "title": "« Qui a saisi ce chiffre, et où est la preuve ? »",
+      "text": "L’auditeur a un compte en lecture seule. Il voit qui a validé, quand, avec quel document, et repart avec le dossier d’audit en Excel.",
+      "seconds": 23,
       "steps": [
-        "L’auditeur se connecte avec un compte en lecture seule.",
-        "Il ouvre la valeur qu’il veut contrôler.",
-        "Qui l’a saisie, qui l’a validée, et quand.",
-        "La preuve est attachée au chiffre lui-même.",
-        "Et l’historique garde chaque changement, avec son auteur."
+        "L’auditeur, dès la première heure : « Qui a saisi ce chiffre, et où est la preuve ? »",
+        "L’auditeur a son propre compte. Il ne peut rien modifier.",
+        "Il choisit un chiffre.",
+        "Qui l’a validé, et quand.",
+        "La preuve est attachée au chiffre.",
+        "L’historique garde chaque changement, avec son auteur.",
+        "Et tout part dans un seul fichier Excel.",
+        "La réponse est déjà dans l’outil."
       ]
     }
   ],
